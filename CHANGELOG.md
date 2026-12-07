@@ -4,6 +4,10 @@ All notable repository changes are documented here. A version is not considered 
 
 ## Unreleased — 0.7.0 pre-release restoration wave
 
+### Changed
+- Selectively strengthened `project-engineering-workflow` with specialist-skill and connected-tool routing, a security gate for third-party skills/agents, and rules for using durable project context without treating memory as evidence. Existing workflow sections and project guidance were retained; no third-party skill bodies or assets were copied.
+
+
 ### Added
 - Added the owner-defined cross-project engineering workflow distilled from saved working preferences; expanded Codex feature development, the Superpowers Git policy, and frontend guidance with explicit main-only rules and Modern Web Guidance integration.
 - Fixed installer drift: skill IDs now load from the canonical portable catalogue instead of a duplicated hard-coded list; added tests for dynamic discovery and malformed catalogues.

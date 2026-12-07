@@ -103,7 +103,7 @@ e31913749e03bf219bceabb7a43fab698caa2701  skills/game-development-studio-game-de
 49ededa8fd1e9fa211e533e25838ffc6e89eaba3  skills/gh-review-loop/SKILL.md
 2deca3894f69b346eeb336fc3fae4f53a70d4e11  skills/minecraft-bedrock-addon/SKILL.md
 c0fa76a43ff8c4e4ee3ac93628b6dcccbfadfe23  skills/plugin-management-plugin-management/SKILL.md
-d307524cf537b2e8b1498dec13f07c21123dde79  skills/project-engineering-workflow/SKILL.md
+7a48fd00ef99883d06870a4214790f73dbe84f29  skills/project-engineering-workflow/SKILL.md
 97e7bee8f58ef39f58753bb799f0029eef683d31  skills/render-background-workers/SKILL.md
 4d223121822725382339ea29297a7ab6dfe038a0  skills/render-blueprints/SKILL.md
 0ccbffc56e9d58a0170cc890e1f0d0347278b284  skills/render-cli/SKILL.md

@@ -2678,9 +2678,9 @@
         "https://git-scm.com/docs",
         "https://owasp.org/www-project-application-security-verification-standard/"
       ],
-      "reviewed_on": "2026-11-16",
+      "reviewed_on": "2026-12-08",
       "license_file": "licenses/original-content-UNLICENSED.md",
-      "notes": "Independently authored from owner-defined working preferences and public engineering standards. No personal identifiers, private project details, or upstream skill bodies are included."
+      "notes": "Independently authored from owner-defined working preferences and public engineering standards. No personal identifiers, private project details, or upstream skill bodies are included. Updated selectively on 2026-12-08 with specialist-skill/tool routing, third-party skill import security, and careful use of durable project context; existing workflow content retained."
     }
   ]
 }
