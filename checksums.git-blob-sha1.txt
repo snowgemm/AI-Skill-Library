@@ -11,10 +11,10 @@ b1d7576ae40b2f49f5720a08d7c51dd561f649ee  catalog/current-installed-skills-148.j
 1e35933f8d655d8d868553b2ad194971c1e52630  catalog/documentation-sources.json
 bd10ef519465bf25798d810864aca9479d1b0fd1  catalog/external-sources.json
 5b072add6dfb4d39c03b4b93d0a6604ae426eb5b  catalog/platform-compatibility.json
-23816f53874f6ce183e1a717034f8eb9d0bca384  catalog/portable-skills-phase-1.json
+53460e204e7ee76083fde7fa86171231ab7a8bcc  catalog/portable-skills-phase-1.json
 f805cb31779e3f0b0e032c97aecbc70cfea5c756  catalog/RECONCILIATION-120-to-125.md
 a1d601b04849ab35bfe0cbecfba658c8396c0daa  catalog/restoration-status-148.json
-a9b42b21512325b0f486391f21d74f5cd6bcbb4b  CHANGELOG.md
+4c108c40271cf233bae9f06aa1f9c279c2e8127e  CHANGELOG.md
 9a63aea24d67a88b3ea5bf9bd4b67c2d3b7ae501  COMMERCIAL-READINESS.md
 a7327d345955c1ed631159b7a63905795a82523a  evaluations/EVALUATION-PLAN.md
 4632636aab8754deea5e907be0c89a5d9022a47d  evaluations/skill-routing-cases.json
