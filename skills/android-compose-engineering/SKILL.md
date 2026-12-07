@@ -4,9 +4,10 @@ description: Build, debug, and test Android apps with Kotlin, Jetpack Compose, l
 license: Apache-2.0
 metadata:
   author: AI-Skill-Library contributors
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: https://github.com/android/skills
   upstream-commit: bf68e2d66a992a1e6aeb7e9263293cc23fcbf475
+  reviewed-upstream-head: 34c494c3338b336e14c8b7af7f64da7c119a7884
   reviewed-upstream-head: c72942584fff970dac86ced78b367fce0c441e52
 ---
 
@@ -30,7 +31,7 @@ Use this skill for Android app implementation, architecture, Compose UI, lifecyc
 - Keep composables side-effect-light. Use effects only for work tied to composition/lifecycle, and select the effect API according to its lifecycle semantics.
 - Give remember values correct keys. Do not use remember as a substitute for a proper state owner.
 - Avoid backwards writes, unnecessary state wrappers, repeated expensive calculations, and unstable high-cost inputs in frequently recomposed paths.
-- For lazy lists, provide stable keys and content types when useful; avoid rebuilding large collections on every recomposition.
+- For `LazyColumn`, `LazyRow`, and lazy grids, provide stable, unique keys when item identity must survive insertions or moves. Add `contentType` when one lazy container mixes structurally different item types so Compose can reuse compatible compositions: `items` uses `contentType = { item -> item.kind }`, while `itemsIndexed` uses `contentType = { _, item -> item.kind }`. Do not treat `contentType` as a universal requirement for homogeneous content or as a substitute for profiling.
 - When a frequently changing state value causes measured unnecessary recomposition, defer its read to the phase that needs it. Prefer lambda-based modifiers such as `Modifier.offset { ... }` for placement or `Modifier.graphicsLayer { ... }` for drawing instead of reading the value during Composition.
 - For derived state, use a plain Kotlin getter for trivial expressions. Use `derivedStateOf` only when its invalidation filtering justifies its cost. Consider newer APIs such as `computedStateOf` only after verifying that the exact Compose version in the project provides them and reading their current official guidance.
 
@@ -78,6 +79,7 @@ Never claim a build, test, or performance improvement without fresh command outp
 
 - Android developer documentation: https://developer.android.com/
 - Compose performance best practices: https://developer.android.com/develop/ui/compose/performance/bestpractices
+- Lazy lists and grids: https://developer.android.com/develop/ui/compose/lists
 - Compose phases and modifier performance: https://developer.android.com/develop/ui/compose/performance/modifier-phases
 - Android skills upstream: https://github.com/android/skills
 - Agent Skills format: https://agentskills.io/specification

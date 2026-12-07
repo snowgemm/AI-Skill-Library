@@ -16,7 +16,13 @@
         "name and description are required; name has strict slug constraints.",
         "allowed-tools is experimental and host support can vary."
       ],
-      "import_decision": "adopt_as_core_format_reference"
+      "import_decision": "adopt_as_core_format_reference",
+      "upstream_latest_commit": "83021e2be457a9b6679148719c1f6074f0ad975e",
+      "upstream_latest_commit_date": "2026-11-04T19:47:24Z",
+      "upstream_latest_checked_at": "2026-12-07T19:00:00Z",
+      "upstream_update_available": false,
+      "upstream_diff_commits": 0,
+      "upstream_audit_note": "no_drift_current_head_matches_pinned_commit"
     },
     {
       "id": "google-android-skills",
@@ -40,17 +46,19 @@
         "The 2026-11-15 HEAD change bumps plugin manifests to v1.0.23; it is recorded as upstream drift and does not automatically change the pinned content revision."
       ],
       "import_decision": "high_priority_selective_import_after_file_and_license_review",
-      "upstream_latest_commit": "c72942584fff970dac86ced78b367fce0c441e52",
-      "upstream_latest_checked_at": "2026-11-16T05:23:52.682Z",
+      "upstream_latest_commit": "34c494c3338b336e14c8b7af7f64da7c119a7884",
+      "upstream_latest_checked_at": "2026-12-07T19:00:00Z",
       "upstream_update_available": true,
       "portable_skill_path": "skills/android-compose-engineering/SKILL.md",
       "portable_skill_type": "independently_edited_adaptation",
       "redistribution_license": "Apache-2.0",
       "redistribution_license_file": "licenses/upstream/android-LICENSE.txt",
-      "upstream_latest_commit_date": "2026-11-15T16:05:42Z",
+      "upstream_latest_commit_date": "2026-12-04T13:03:20Z",
       "additional_portable_skill_paths": [
         "skills/android-intent-security/SKILL.md"
-      ]
+      ],
+      "upstream_diff_commits": 9,
+      "upstream_audit_note": "compose_performance_skill_reviewed; selective_contentType_guidance_adapted; other_drift_not_imported"
     },
     {
       "id": "chrisbanes-android",
@@ -73,7 +81,13 @@
         "Skills emphasize evidence, lifecycle ownership, state contracts, and focused references.",
         "Repo contains agent-specific plugin metadata; prefer portable skill files and avoid copying host-specific wrappers."
       ],
-      "import_decision": "high_priority_selective_import_with_attribution"
+      "import_decision": "high_priority_selective_import_with_attribution",
+      "upstream_latest_commit": "6ad5df4e34f5db8ee9602693d2617dfa628103ba",
+      "upstream_latest_commit_date": "2026-12-07T11:31:29Z",
+      "upstream_latest_checked_at": "2026-12-07T19:00:00Z",
+      "upstream_update_available": true,
+      "upstream_diff_commits": 72,
+      "upstream_audit_note": "drift_inventory_only; no_content_imported_pending_path_level_review"
     },
     {
       "id": "mojang-creator-tools",
@@ -102,14 +116,16 @@
         "Creator Tools skills require Node.js 22 or later; the user must accept the Minecraft EULA themselves."
       ],
       "import_decision": "top_priority_for_bedrock_after_asset_and_dependency_review",
-      "upstream_latest_commit": "114ebc99f31ba2fd37e7daf71643ea1c9f940fd6",
-      "upstream_latest_checked_at": "2026-11-16T05:23:52.682Z",
+      "upstream_latest_commit": "87de99d4088885fea053e99779ef749d8703c720",
+      "upstream_latest_checked_at": "2026-12-07T19:00:00Z",
       "upstream_update_available": true,
       "portable_skill_path": "skills/minecraft-bedrock-addon/SKILL.md",
       "portable_skill_type": "independently_edited_adaptation",
       "redistribution_license": "MIT; Minecraft EULA carve-out applies to res/latest/van assets",
       "redistribution_license_file": "licenses/upstream/mojang-LICENSE.md",
-      "upstream_latest_commit_date": "2026-11-06T01:57:03Z"
+      "upstream_latest_commit_date": "2026-12-07T02:12:55Z",
+      "upstream_diff_commits": 4,
+      "upstream_audit_note": "0.23.0_release_notes_and_relevant_cli_mcp_changes_reviewed; targeted_security_and_cli_guidance_adapted"
     },
     {
       "id": "threejs-game-skills",
@@ -138,17 +154,19 @@
         "An install.sh script is present; review it before execution, even with an MIT license."
       ],
       "import_decision": "high_priority_selective_import_after_install_script_review",
-      "upstream_latest_commit": "8286774b22a2566bf894dbc825825c16921866af",
-      "upstream_latest_checked_at": "2026-11-16T05:23:52.682Z",
-      "upstream_update_available": false,
+      "upstream_latest_commit": "8cbda8bbfeb9b47b4c683bc32edb9bf04e3e16e2",
+      "upstream_latest_checked_at": "2026-12-07T19:00:00Z",
+      "upstream_update_available": true,
       "portable_skill_path": "skills/threejs-game-engineering/SKILL.md",
       "portable_skill_type": "independently_edited_adaptation",
       "redistribution_license": "MIT",
       "redistribution_license_file": "licenses/upstream/threejs-LICENSE",
-      "upstream_latest_commit_date": "2026-09-28T03:23:17Z",
+      "upstream_latest_commit_date": "2026-11-27T16:40:13Z",
       "additional_portable_skill_paths": [
         "skills/threejs-qa-release/SKILL.md"
-      ]
+      ],
+      "upstream_diff_commits": 2,
+      "upstream_audit_note": "QA_and_VFX_skill_changes_reviewed; lifecycle_and_motion_QA_guidance_adapted; no_assets_or_scripts_copied"
     },
     {
       "id": "superpowers",
@@ -171,13 +189,15 @@
       ],
       "import_decision": "high_priority_adapt_workflow_and_test_host_compatibility",
       "upstream_latest_commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "upstream_latest_checked_at": "2026-11-16T05:23:52.682Z",
+      "upstream_latest_checked_at": "2026-12-07T19:00:00Z",
       "upstream_update_available": false,
       "portable_skill_path": "skills/superpowers-engineering-workflow/SKILL.md",
       "portable_skill_type": "independently_edited_adaptation",
       "redistribution_license": "MIT",
       "redistribution_license_file": "licenses/upstream/superpowers-LICENSE",
-      "upstream_latest_commit_date": "2026-11-03T22:17:07Z"
+      "upstream_latest_commit_date": "2026-11-03T22:17:07Z",
+      "upstream_diff_commits": 0,
+      "upstream_audit_note": "no_drift_current_head_matches_pinned_commit"
     },
     {
       "id": "trailofbits-skills",
@@ -199,7 +219,13 @@
         "Post-patch validation checks baseline vs patched behavior and regression paths.",
         "CC BY-SA obligations require attribution and share-alike review for derivative redistribution."
       ],
-      "import_decision": "reference_first_or_import_only_with_sharealike_compliance"
+      "import_decision": "reference_first_or_import_only_with_sharealike_compliance",
+      "upstream_latest_commit": "149d7b21f4067765b82e67029730b42d228ef4b4",
+      "upstream_latest_commit_date": "2026-11-12T17:48:47Z",
+      "upstream_latest_checked_at": "2026-12-07T19:00:00Z",
+      "upstream_update_available": true,
+      "upstream_diff_commits": 2,
+      "upstream_audit_note": "drift_inventory_only; new_taint_trace_and_CVSS_material_not_imported"
     },
     {
       "id": "vercel-agent-skills",
@@ -221,7 +247,13 @@
         "web-design-guidelines lacks a license field in its frontmatter and fetches external rules on each review.",
         "Do not assume repository-level redistribution rights for every skill."
       ],
-      "import_decision": "select_only_per_skill_after_license_review"
+      "import_decision": "select_only_per_skill_after_license_review",
+      "upstream_latest_commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "upstream_latest_commit_date": "2026-11-20T19:19:46Z",
+      "upstream_latest_checked_at": "2026-12-07T19:00:00Z",
+      "upstream_update_available": true,
+      "upstream_diff_commits": 4,
+      "upstream_audit_note": "drift_inventory_only; web_design_guidelines_change_not_imported"
     },
     {
       "id": "supabase-agent-skills",
@@ -245,7 +277,7 @@
       ],
       "import_decision": "high_priority_if_supabase_is_in_project_stack",
       "upstream_latest_commit": "c9be0e931b7930f7d02126d04774d904c381e7d7",
-      "upstream_latest_checked_at": "2026-11-16T05:23:52.682Z",
+      "upstream_latest_checked_at": "2026-12-07T19:00:00Z",
       "upstream_update_available": false,
       "portable_skill_path": "skills/supabase-engineering/SKILL.md",
       "portable_skill_type": "independently_edited_adaptation",
@@ -254,7 +286,9 @@
       "upstream_latest_commit_date": "2026-10-02T12:34:48Z",
       "additional_portable_skill_paths": [
         "skills/supabase-postgres-best-practices/SKILL.md"
-      ]
+      ],
+      "upstream_diff_commits": 0,
+      "upstream_audit_note": "no_drift_current_head_matches_pinned_commit"
     },
     {
       "id": "nvidia-skillspector",
@@ -272,7 +306,13 @@
         "Scanner is defense-in-depth, not a sandbox; dynamic behavior is not proven safe.",
         "Package requires Python >=3.12 and <3.16 in inspected pyproject."
       ],
-      "import_decision": "use_as_preinstall_gate_after_privacy_review"
+      "import_decision": "use_as_preinstall_gate_after_privacy_review",
+      "upstream_latest_commit": "9af01233e8f77a83c230829787e243e56d5c24e7",
+      "upstream_latest_commit_date": "2026-12-04T09:47:36Z",
+      "upstream_latest_checked_at": "2026-12-07T19:00:00Z",
+      "upstream_update_available": true,
+      "upstream_diff_commits": 1234,
+      "upstream_audit_note": "SkillSpector_2.13.9_skill_inspector_rules_reviewed; independent_exact_artifact_and_generated_text_policy_adapted"
     },
     {
       "id": "microsoft-agent-skills",
@@ -287,7 +327,13 @@
         "Separate documentation and code licensing; inspect LICENSE-CODE and third-party notices before copying code/assets.",
         "Use as a source/reference catalogue, not as a blanket redistribution grant."
       ],
-      "import_decision": "reference_only_until_per_skill_license_review"
+      "import_decision": "reference_only_until_per_skill_license_review",
+      "upstream_latest_commit": "9b16b5c7c7716949c83fc4bbdc448e0ada7f93a3",
+      "upstream_latest_commit_date": "2026-11-09T00:06:15Z",
+      "upstream_latest_checked_at": "2026-12-07T19:00:00Z",
+      "upstream_update_available": true,
+      "upstream_diff_commits": 1,
+      "upstream_audit_note": "drift_inventory_only; no_content_imported"
     },
     {
       "id": "googlechrome-modern-web-guidance",
@@ -317,7 +363,13 @@
       "import_decision": "reference_only_use_upstream_cli_no_bulk_copy",
       "related_source_repository": "GoogleChrome/modern-web-guidance-src",
       "related_source_commit": "5e5cd33a7738f21281e3027732bcbd58cfa82bf1",
-      "latest_checked_on": "2026-11-16"
+      "latest_checked_on": "2026-11-16",
+      "upstream_latest_commit": "583b65a74d801452949eee62242c1e432b804b1e",
+      "upstream_latest_commit_date": "2026-12-07T14:53:33Z",
+      "upstream_latest_checked_at": "2026-12-07T19:00:00Z",
+      "upstream_update_available": true,
+      "upstream_diff_commits": 4,
+      "upstream_audit_note": "v1.0.4_release_drift_recorded; external_reference_only_no_upstream_content_copied"
     },
     {
       "id": "googlechrome-modern-web-guidance-src",
@@ -341,7 +393,13 @@
         "Used as a provenance and update-review reference only; no source files or guide content are imported."
       ],
       "import_decision": "reference_only_authoring_and_evaluation_source",
-      "latest_checked_on": "2026-11-16"
+      "latest_checked_on": "2026-11-16",
+      "upstream_latest_commit": "20b5518138a004a68e2ff4d55c746210f0980148",
+      "upstream_latest_commit_date": "2026-12-07T16:20:36Z",
+      "upstream_latest_checked_at": "2026-12-07T19:00:00Z",
+      "upstream_update_available": true,
+      "upstream_diff_commits": 109,
+      "upstream_audit_note": "drift_inventory_only; authoring_source_not_imported"
     }
   ],
   "upstream_tracking": {

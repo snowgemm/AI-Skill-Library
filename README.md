@@ -4,6 +4,8 @@
 
 AI-Skill-Library maintains a current catalog of host-managed skill identifiers, independently authored portable workflow guides, source provenance, license status, host adapters, and evaluation fixtures.
 
+**Latest upstream audit:** 2026-12-08 · [Audit report](sources/UPSTREAM-AUDIT-2026-12-08.md) · 13 sources checked, 10 with drift; import pins remain unchanged.
+
 ## Restoration status
 
 - **148/148** current host-managed catalog entries have an independently authored or license-reviewed portable equivalent.

@@ -4,9 +4,10 @@ description: Build, debug, profile, and test Three.js browser games, including r
 license: MIT
 metadata:
   author: AI-Skill-Library contributors
-  version: "1.0.0"
+  version: "1.1.0"
   upstream: https://github.com/majidmanzarpour/threejs-game-skills
   upstream-commit: 8286774b22a2566bf894dbc825825c16921866af
+  reviewed-upstream-head: 8cbda8bbfeb9b47b4c683bc32edb9bf04e3e16e2
 ---
 
 # Three.js Game Engineering
@@ -51,7 +52,18 @@ Fix the root cause and retest the exact broken path.
 - Consider instancing, batching, LOD, culling, texture sizing/compression, shader simplification, and reduced post-processing only when measurements support them.
 - Confirm visual quality and gameplay remain acceptable after optimization.
 
-## 5. QA and release
+## 5. Visual effects lifecycle, clarity, and budgets
+
+For signature VFX, prioritize readable shape and gameplay information before glow or post-processing.
+
+- Define an explicit effect lifecycle (trigger, update, finish, dispose). Reuse shared materials/textures where appropriate, pre-allocate frequently updated geometry/buffers and scratch math objects, and avoid per-frame object allocation in hot update loops.
+- Use deterministic seeds and effect time for repeatable visual tests or replayable sequences. Avoid unseeded randomness in effects that need screenshot or motion regression coverage.
+- Make custom shader math robust: guard fractional powers and normalize operations against invalid or near-zero inputs; investigate shader diagnostics when a bloom/render target turns black or produces non-finite values.
+- Treat depth pre-passes, `DepthTexture`, HDR framebuffers, and post-processing as optional pipeline choices—not universal requirements. Verify support and compatibility with the project's installed Three.js version, renderer, and post-processing stack before adopting them.
+- Budget transparent overdraw, dynamic lights, draw calls, and render-target cost. Keep hitboxes, hazards, player silhouettes, and the next gameplay decision visible; provide reduced-cost and reduced-motion paths where the project supports them.
+- Validate effects in unpaused gameplay across the full trigger/impact/aftermath sequence. A paused screenshot cannot establish motion quality or runtime cost.
+
+## 6. QA and release
 
 For a complete game, verify:
 - Production build and typecheck (if configured).
@@ -65,7 +77,7 @@ For a complete game, verify:
 
 For narrow changes, run only the relevant focused checks plus any shared regression tests affected by the change. Screenshots alone do not prove gameplay works.
 
-## 6. Reporting
+## 7. Reporting
 
 Report root cause, changed files, exact commands, test results, before/after measurements, target viewport/device, and residual risks. Never invent FPS or claim a performance improvement without comparable measurements.
 

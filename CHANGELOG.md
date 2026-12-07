@@ -5,10 +5,16 @@ All notable repository changes are documented here. A version is not considered 
 ## Unreleased — 0.7.0 pre-release restoration wave
 
 ### Changed
+- Refreshed the 13-source upstream registry and added a dated audit report; current upstream HEADs are recorded separately from immutable import pins, and no source pin was changed.
+- Updated Android Compose lazy-list `contentType` guidance against current Android documentation.
+- Updated the Minecraft Bedrock guide for Creator Tools 0.23.0 CLI changes, HTTP MCP passcode enforcement, path containment, and TypeScript export verification.
+- Added transferable Three.js VFX lifecycle, determinism, shader-safety, budget, and unpaused motion-QA practices without copying upstream kits or assets.
+- Strengthened skill-import policy for exact installation artifacts, runtime-generated instruction text, and scanner exit/report integrity.
 - Selectively strengthened `project-engineering-workflow` with specialist-skill and connected-tool routing, a security gate for third-party skills/agents, and rules for using durable project context without treating memory as evidence. Existing workflow sections and project guidance were retained; no third-party skill bodies or assets were copied.
 
 
 ### Added
+- Added `sources/UPSTREAM-AUDIT-2026-12-08.md` with current HEAD observations, pinned revisions, drift counts, and selective integration decisions.
 - Added the owner-defined cross-project engineering workflow distilled from saved working preferences; expanded Codex feature development, the Superpowers Git policy, and frontend guidance with explicit main-only rules and Modern Web Guidance integration.
 - Fixed installer drift: skill IDs now load from the canonical portable catalogue instead of a duplicated hard-coded list; added tests for dynamic discovery and malformed catalogues.
 - Added GoogleChrome Modern Web Guidance as a pinned, reference-only source (published skill packs plus linked authoring/evaluation repository); no upstream skill bodies or guide content copied.

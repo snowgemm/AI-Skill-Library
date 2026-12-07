@@ -92,5 +92,10 @@
     "modern-web-guidance",
     "chrome-extensions"
   ],
-  "updated_at": "2026-11-16"
+  "updated_at": "2026-12-08",
+  "upstream_audit_date": "2026-12-08",
+  "upstream_audit_file": "sources/UPSTREAM-AUDIT-2026-12-08.md",
+  "upstream_sources_checked": 13,
+  "upstream_sources_with_drift": 10,
+  "upstream_import_pins_changed": 0
 }

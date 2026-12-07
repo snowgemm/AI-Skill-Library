@@ -17,8 +17,8 @@
         "testing/testing-setup/SKILL.md"
       ],
       "license_file": "licenses/upstream/android-LICENSE.txt",
-      "notes": "Independent adaptation; no verbatim upstream skill body or bundled references.",
-      "reviewed_upstream_head": "c72942584fff970dac86ced78b367fce0c441e52"
+      "notes": "Independent adaptation; reviewed upstream Compose performance changes on 2026-12-08 and clarified heterogeneous lazy contentType usage and overload signatures. No verbatim upstream skill body or bundled references.",
+      "reviewed_upstream_head": "34c494c3338b336e14c8b7af7f64da7c119a7884"
     },
     {
       "id": "minecraft-bedrock-addon",
@@ -33,8 +33,8 @@
         "plugins/minecraft/skills/creator-tools-cli/SKILL.md"
       ],
       "license_file": "licenses/upstream/mojang-LICENSE.md",
-      "notes": "No vanilla assets or res/latest/van resources copied; user must accept EULA themselves where applicable.",
-      "reviewed_upstream_head": "114ebc99f31ba2fd37e7daf71643ea1c9f940fd6"
+      "notes": "No vanilla assets or res/latest/van resources copied; user must accept EULA themselves. Reviewed Creator Tools 0.23.0 release notes (2026-12-06) and selectively adapted grouped CLI, HTTP MCP passcode, path safety, and script-export verification guidance.",
+      "reviewed_upstream_head": "87de99d4088885fea053e99779ef749d8703c720"
     },
     {
       "id": "threejs-game-engineering",
@@ -49,7 +49,8 @@
         "skills/threejs-qa-release/SKILL.md"
       ],
       "license_file": "licenses/upstream/threejs-LICENSE",
-      "notes": "Independent adaptation; upstream install scripts, scaffolds, generated assets and dependencies are excluded."
+      "notes": "Independent adaptation; reviewed current Three.js game QA/VFX guidance and added lifecycle, determinism, shader-safety, readability, and measured budget guidance. Upstream starter kits, scripts, scaffolds, generated assets and dependencies are excluded.",
+      "reviewed_upstream_head": "8cbda8bbfeb9b47b4c683bc32edb9bf04e3e16e2"
     },
     {
       "id": "superpowers-engineering-workflow",
@@ -109,7 +110,8 @@
         "skills/threejs-qa-release/SKILL.md"
       ],
       "license_file": "licenses/upstream/threejs-LICENSE",
-      "notes": "Independent adaptation focused on observable gameplay, browser diagnostics, responsive checks, measurable performance and release evidence; no upstream scripts or assets copied."
+      "notes": "Independent adaptation focused on observable gameplay, browser diagnostics, responsive checks, measurable performance, and unpaused VFX motion evidence; no upstream scripts or assets copied.",
+      "reviewed_upstream_head": "8cbda8bbfeb9b47b4c683bc32edb9bf04e3e16e2"
     },
     {
       "id": "supabase-postgres-best-practices",

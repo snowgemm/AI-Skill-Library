@@ -4,9 +4,10 @@ description: Create, debug, validate, and package Minecraft Bedrock behavior/res
 license: MIT
 metadata:
   author: AI-Skill-Library contributors
-  version: "1.1.0"
+  version: "1.2.0"
   upstream: https://github.com/Mojang/minecraft-creator-tools
   upstream-commit: a8f2cd2fc7aa7e7e075dbf54a4597319aa8b71e1
+  reviewed-upstream-head: 87de99d4088885fea053e99779ef749d8703c720
   reviewed-upstream-head: 114ebc99f31ba2fd37e7daf71643ea1c9f940fd6
 ---
 
@@ -63,7 +64,19 @@ Do not treat a successful static validation as proof that in-game behavior is co
 - A command that is interrupted or returns a non-zero exit status is not success. Check the actual output files and logs before reporting completion.
 - Do not execute unreviewed scripts from downloaded packs or tools.
 
-## 6. Packaging and final checks
+## 6. Creator Tools 0.23.0+ CLI and MCP compatibility
+
+Creator Tools 0.23.0 (2026-12-06) includes breaking CLI and MCP security changes. Check the installed version before using remembered commands.
+
+- Use grouped render/export commands: `mct render model`, `mct render structure`, `mct render vanilla`, `mct render batch`, `mct export addon`, and `mct export world`. The old one-word aliases were removed in 0.23.0 and fail; update scripts rather than relying on compatibility aliases.
+- For multi-project `--json` commands, parse stdout as one JSON document and inspect its `results` and `failed` fields. Do not assume newline-delimited JSON records. Check the process exit code and stderr as well.
+- HTTP MCP requests to `mct serve` now require an update/admin passcode in the `mctpc` header for every `/mcp` request, including localhost. A read-only passcode is not sufficient for tool calls. Keep passcodes out of URLs, source files, logs, and committed MCP configuration. For a local agent on the same machine, use the documented `mct mcp` transport when appropriate.
+- Treat `-i <folder>` as a scope for specific project-creation tools, not as a universal sandbox for every MCP write tool. Other tools have their own project-path checks. Reject traversal (`..`), symlinks/junctions, unsafe hard-link situations, and UNC/network paths; keep operations inside the intended project and verify the resulting files.
+- For TypeScript add-ons, confirm export/deploy actually includes the compiled entry script declared by the pack manifest. Missing imports or compilation errors must produce a failed command; check the exit code, error output, and archive contents rather than trusting a success-looking message or JSON fragment.
+
+Always read the installed `mct` version's `mct skills`, `mct help <command>`, and command-specific help before automating. Upstream command contracts can change independently of the add-on's target Minecraft version.
+
+## 7. Packaging and final checks
 
 Before exporting a `.mcpack` or `.mcaddon`:
 - Validate every included pack.

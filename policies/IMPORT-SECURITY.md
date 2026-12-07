@@ -16,6 +16,17 @@
 
 Static scanners can identify suspicious patterns but cannot prove runtime safety, discover every prompt-level attack or replace human review. An optional LLM review may transmit file content to the configured provider; document data-egress behavior and provide a no-LLM mode where possible. Record scanner version, configuration, exclusions, findings and disposition. A missing or incomplete scan is not a clean result.
 
+
+## Exact artifact and generated-instruction review
+
+- Match the review target to the exact installation channel: pinned commit, fully resolved tag, release archive, or package-registry tarball. A repository's default branch is not evidence about a separately pinned release artifact.
+- For Git tags, resolve the fully qualified tag reference to its commit and verify the checked-out commit SHA. Avoid ambiguous tag/branch names. For registry installs, inspect the exact packed version and included files.
+- If only a subset of a repository will be installed, scan and manually inspect that subset as a separate target. A whole-repository scan can miss behavior carried only by the selected skill directory or its referenced files.
+- If a skill generates instruction files at runtime, inspect the generator and statically reconstruct every possible output variant from its inputs and configuration. Do not execute the target generator merely to reveal its output. If the final instruction text cannot be reviewed, keep the artifact at `review_required` and state that the verdict does not cover the generated text.
+- Keep LLM-assisted scanning disabled by default where possible. Before sending skill contents to an external provider, disclose the data-egress and possible usage-cost implications and obtain explicit approval.
+- Preserve the scanner's exit code independently from report-file writing. A failed or partial scan, missing report, or report-write error is incomplete evidence—not a clean scan. A successful write must never mask a failed scanner exit code.
+
+
 ## Classifications
 
 - \`approved\`: source and rights reviewed, static/manual review complete, sandbox/evaluation evidence present.

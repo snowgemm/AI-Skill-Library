@@ -4,9 +4,10 @@ description: Verify, playtest, profile, and prepare Three.js browser games for r
 license: MIT
 metadata:
   author: AI-Skill-Library contributors
-  version: "1.0.0"
+  version: "1.1.0"
   upstream: https://github.com/majidmanzarpour/threejs-game-skills
   upstream-commit: 8286774b22a2566bf894dbc825825c16921866af
+  reviewed-upstream-head: 8cbda8bbfeb9b47c4b683bc32edb9bf04e3e16e2
 ---
 
 # Three.js Game QA and Release
@@ -30,6 +31,8 @@ For a complete game, exercise a real player path rather than only the title scre
 - Audio unlock after user gesture, volume/mute, loop lifecycle, pause/restart cleanup, and decode failures when audio is in scope.
 
 For narrow changes, select only the relevant path plus shared regressions. Do not introduce unrelated mobile requirements when the project explicitly targets desktop only.
+
+For signature or multi-phase VFX changes, capture an unpaused cast/trigger sequence from anticipation through impact to aftermath. Check silhouette readability with bloom disabled, restraint and depth contacts with effects enabled, visibility of gameplay cues, and reduced-motion behavior where supported. Do not use paused screenshot hooks as a substitute for motion evidence.
 
 ## 3. Browser and canvas diagnostics
 

@@ -9,12 +9,12 @@ b33207b4572d516a0051654702024fab20022839  archive/legacy-biohub-esmfold2-SKILL.m
 884c8f4123027cb881dc2f57bc4c4df016933663  catalog/chatgpt-installed-skills-125.json
 b1d7576ae40b2f49f5720a08d7c51dd561f649ee  catalog/current-installed-skills-148.json
 1e35933f8d655d8d868553b2ad194971c1e52630  catalog/documentation-sources.json
-bd10ef519465bf25798d810864aca9479d1b0fd1  catalog/external-sources.json
+d01fd82a375b5b4dc8eb3aff1fd7f3b677d12503  catalog/external-sources.json
 5b072add6dfb4d39c03b4b93d0a6604ae426eb5b  catalog/platform-compatibility.json
-53460e204e7ee76083fde7fa86171231ab7a8bcc  catalog/portable-skills-phase-1.json
+0b601d9d737aba525e1eb25191583d66b8ddca28  catalog/portable-skills-phase-1.json
 f805cb31779e3f0b0e032c97aecbc70cfea5c756  catalog/RECONCILIATION-120-to-125.md
 a1d601b04849ab35bfe0cbecfba658c8396c0daa  catalog/restoration-status-148.json
-4c108c40271cf233bae9f06aa1f9c279c2e8127e  CHANGELOG.md
+6bf4548d0e757ff7035d44224cba50053122a221  CHANGELOG.md
 9a63aea24d67a88b3ea5bf9bd4b67c2d3b7ae501  COMMERCIAL-READINESS.md
 a7327d345955c1ed631159b7a63905795a82523a  evaluations/EVALUATION-PLAN.md
 4632636aab8754deea5e907be0c89a5d9022a47d  evaluations/skill-routing-cases.json
@@ -26,9 +26,9 @@ d3c9e94fbc6c28f66ecb5a01407d543c99c811b6  licenses/upstream/supabase-LICENSE
 abf0390320aa14406af7a520b9b0739fdda9bf08  licenses/upstream/superpowers-LICENSE
 0e7cfcfa43d5da2dc6a31768afcd95525fd3000c  licenses/upstream/threejs-LICENSE
 223f61565beef7da8a2720f205f6bda651b22c10  LICENSING.md
-2812fd229916c877f930acaf5b05405b88b726a7  MANIFEST.json
-67b4f4cd79e456235a46ee66c281d8cde481b00a  policies/IMPORT-SECURITY.md
-7aa6e0741cc05cd570e76c064abb3ff978c1b371  README.md
+d4fe1d80283769c81c5290f92bf78085813c73dc  MANIFEST.json
+76bfc252a8a3c046cf26d3a5a345d24be9357968  policies/IMPORT-SECURITY.md
+5087c97301035560d6e41f0dcdfd82a3fce437b4  README.md
 f62ce0c56db2b5d134cff98f7fb1625023cd2874  requirements-dev.txt
 c48f75481b478f5f8023430d59ed30d4a043176b  scripts/install_skills.py
 9364e385bd4ea8cac4b7aed12bc217f34cc816b9  scripts/update_checksums.py
@@ -38,7 +38,7 @@ ba0e520130787ebbb486cc00fb40a1c374b810a9  scripts/validate_repository.py
 7bd59604ed2e79c010629aad36ce7750fe711302  scripts/validate_workflow_security.py
 1bd0ae359e1fb840a042d72f480f04c32640c353  SECURITY.md
 c55a13a5ef6cd1ff3a585e4863b9dff329bf0691  skills/ai-codex-usage/SKILL.md
-a7283acde3a1303b81d1c1d6ffe775a6a0d89f3d  skills/android-compose-engineering/SKILL.md
+12f37da194a5e00f2ffde974d6bb52b354952142  skills/android-compose-engineering/SKILL.md
 b76e2b5b5d53288b59abdafa27a2d0158f450d01  skills/android-intent-security/SKILL.md
 4e8bf40c668781d6519055cd3cebf3e788473560  skills/app-6a9e2447eaf48191b9019af0c0ca8332-integrate-usagetap/SKILL.md
 e1adccd845fd1a8d05c2c2970c7e484294013a79  skills/auth0-authentication/SKILL.md
@@ -101,7 +101,7 @@ e31913749e03bf219bceabb7a43fab698caa2701  skills/game-development-studio-game-de
 3164bdfff53d5630a7e8ae7ef863d1b7e81dc5cc  skills/game-development-studio-game-performance-optimization/SKILL.md
 4a53138a0544c904621ecf8d54a6cd6f79df15c0  skills/game-development-studio-game-visual-debugging/SKILL.md
 49ededa8fd1e9fa211e533e25838ffc6e89eaba3  skills/gh-review-loop/SKILL.md
-2deca3894f69b346eeb336fc3fae4f53a70d4e11  skills/minecraft-bedrock-addon/SKILL.md
+dc4ed71a9701d07ab8b7cc480a67f1f4253b7c16  skills/minecraft-bedrock-addon/SKILL.md
 c0fa76a43ff8c4e4ee3ac93628b6dcccbfadfe23  skills/plugin-management-plugin-management/SKILL.md
 7a48fd00ef99883d06870a4214790f73dbe84f29  skills/project-engineering-workflow/SKILL.md
 97e7bee8f58ef39f58753bb799f0029eef683d31  skills/render-background-workers/SKILL.md
@@ -129,8 +129,8 @@ b24bfcb15f6a0050c7e00ea40e4376ecaad934a4  skills/render-workflows/SKILL.md
 db7e36ded310bd850807dfd5591b86241b703a63  skills/supabase-engineering/SKILL.md
 340bd7b2160e5a93a97d16ffd3f0d98e9cf5f588  skills/supabase-postgres-best-practices/SKILL.md
 32734a3ff3d63d31aab00a9e7e73d6f2331ef3b0  skills/superpowers-engineering-workflow/SKILL.md
-a8aae39ff1d72f9a4b8f9e29e5f376d48f805a5c  skills/threejs-game-engineering/SKILL.md
-6c86ddb10ddc2c31a6b60b0df881409b754d6ae9  skills/threejs-qa-release/SKILL.md
+39ab5ec0b831390050de1eedd8bb9e04ba8545df  skills/threejs-game-engineering/SKILL.md
+33979d9645f1b58aad2cd6af4486fe2e41822a54  skills/threejs-qa-release/SKILL.md
 ecceaf80a91219cfaaa6fea93244797c6de7191c  skills/token-tally-token-tally-setup/SKILL.md
 b9c6698d0656cf3b1f0c4bee2a5beffd2e38cb33  skills/token-tally-token-tally/SKILL.md
 e0adfce46de7c5e99861db803bf756c7db29ec7f  skills/usage-checker-usage/SKILL.md
@@ -195,6 +195,7 @@ bd79ed00a513fd2f043df0c773f543ebd979d762  skills/vibecoder-vibe-coding-prompts/S
 1519d05e61498a677d6f06d13196c9749fcd8071  sources/PLATFORM-SUPPORT.md
 2eff97d80aae6ef4581a3fd745b862f57048247b  sources/PORTABLE-SKILL-RECOVERY.md
 078984dea890f7d8147a83a35deb8b69c94cf925  sources/SOURCE-VERIFICATION.md
+e26450fef01748395831da5163de0b5193796989  sources/UPSTREAM-AUDIT-2026-12-08.md
 935b47544d09f1ffdb2dc8ead2e2b8bb54182210  tests/test_catalog_metadata.py
 2f457cbe852edd68f3ba98e54375ba4f440c5b9c  tests/test_installer.py
 823153fe5c3f6b4df76c729a4554c05680ac62ed  tests/test_repository_integrity.py
