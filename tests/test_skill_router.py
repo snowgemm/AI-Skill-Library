@@ -5,6 +5,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import skill_router
@@ -70,6 +71,24 @@ class SkillRouterTests(unittest.TestCase):
     def test_empty_query_is_rejected(self) -> None:
         with self.assertRaises(skill_router.RouterError):
             skill_router.route("  ", root=self.root)
+
+
+    def test_tokenless_query_abstention_matches_response_schema(self) -> None:
+        result = skill_router.route("!!! ???", root=self.root)
+        self.assertTrue(result["abstained"])
+        self.assertEqual(result["matches"], [])
+        self.assertEqual(result["catalog_skill_count"], 2)
+
+    def test_empty_scope_abstention_matches_response_schema(self) -> None:
+        result = skill_router.route("Android Compose", root=self.root, allowed_skill_ids=set())
+        self.assertTrue(result["abstained"])
+        self.assertEqual(result["catalog_skill_count"], 2)
+
+    def test_catalogue_is_loaded_once_per_route(self) -> None:
+        original = skill_router.load_documents
+        with mock.patch.object(skill_router, "load_documents", wraps=original) as loader:
+            skill_router.route("Android Compose", root=self.root)
+        self.assertEqual(loader.call_count, 1)
 
     def test_invalid_limit_is_rejected(self) -> None:
         with self.assertRaises(skill_router.RouterError):
