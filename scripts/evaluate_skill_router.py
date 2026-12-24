@@ -120,7 +120,11 @@ def evaluate(
         for case in skill[field]
     }
     for prompt in sorted(all_prompts):
-        ranked = skill_router.rank_documents(skill_router.tokenize(prompt), documents)
+        ranked = skill_router.rank_documents(
+            skill_router.tokenize(prompt),
+            documents,
+            negated_terms=skill_router.negated_tokens(prompt),
+        )
         ranked_by_prompt[prompt] = {
             item["id"]: (position, score)
             for position, (score, item) in enumerate(ranked, start=1)
@@ -177,7 +181,7 @@ def evaluate(
 
     return {
         "evaluation_status": "seed_cases_only_not_runtime_tested",
-        "method": "BM25 over canonical skill IDs, domains, and SKILL.md frontmatter descriptions",
+        "method": "BM25 over canonical skill IDs, domains, and SKILL.md frontmatter descriptions, with a 0.10 score multiplier when a document overlaps an explicitly negated query term",
         "top_k": top_k,
         "catalog_skill_count": len(documents),
         "corpus": {
