@@ -29,7 +29,7 @@ DEFAULT_LIMIT = 5
 DEFAULT_MIN_SCORE = 0.12
 NEGATION_PENALTY = 0.10
 NEGATORS = {"without", "no", "not", "never", "avoid", "avoiding", "exclude", "excluding", "except", "khong", "không", "chua", "chưa"}
-NEGATION_BREAKERS = {"but", "instead", "rather", "however", "although"}
+NEGATION_BREAKERS = {"but", "however", "although"}
 
 
 class RouterError(ValueError):
@@ -40,6 +40,8 @@ def _parse_query_tokens(text: str) -> tuple[list[str], set[str]]:
     """Split positive terms from short, explicit negated phrases."""
     normalized = text.casefold()
     normalized = re.sub(r"\b(?:don|does|did|is|are|was|were)n['’]t\b", "not", normalized)
+    normalized = re.sub(r"\brather than\b", "not", normalized)
+    normalized = re.sub(r"\binstead of\b", "not", normalized)
 
     positive: list[str] = []
     negated: set[str] = set()
@@ -159,14 +161,18 @@ def load_documents(root: Path | str = ROOT) -> tuple[list[dict[str, Any]], dict[
         domain = item.get("domain", "")
         if not isinstance(domain, str):
             domain = ""
-        searchable = " ".join((skill_id.replace("-", " "), domain, description))
+        # Do not triple-weight a platform/domain noun merely because it appears
+        # in the ID, description, and domain field. Keep domain-only terms once.
+        base_terms = Counter(tokenize(" ".join((skill_id.replace("-", " "), description))))
+        for domain_term in set(tokenize(domain)) - set(base_terms):
+            base_terms[domain_term] = 1
         documents.append({
             "id": skill_id,
             "domain": domain,
             "description": description,
             "status": item.get("status"),
             "license": item.get("license"),
-            "terms": Counter(tokenize(searchable)),
+            "terms": base_terms,
         })
     documents.sort(key=lambda document: document["id"])
     return documents, hosts
