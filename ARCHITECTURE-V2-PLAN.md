@@ -109,19 +109,37 @@ This plan is intentionally staged. The first code change should be a metadata-on
 
 ## Implementation status — 2026-12-24
 
-### WP1 initial router slice
+### WP1 — routing foundation (initial implementation)
 
-Implemented on the audit branch:
+Implemented on this branch:
 
-- `scripts/skill_router.py`: offline BM25 retrieval over canonical catalogue records and SKILL.md frontmatter descriptions.
-- `router/schema.json`: JSON Schema contract for request and response objects.
-- Root `AGENTS.md`: concise repository entrypoint, discovery guidance, licensing constraints, and required validation.
-- `tests/test_skill_router.py`: ranking, abstention, host evidence, scope validation, invalid input, duplicate IDs, and canonical-path safety.
-- Router output explicitly labels adapters whose `runtime_tested` value is false as `discovery-not-runtime-tested`.
-- Routing does not load instruction bodies into the scoring index, access the network, execute scripts, or install files.
+- `scripts/skill_router.py`: offline BM25 retrieval over canonical catalogue IDs, domains, and SKILL.md frontmatter descriptions.
+- `rank_documents()` exposes the same deterministic ranking pipeline to the router and evaluator.
+- The router loads the catalogue/frontmatter once per request and returns a schema-consistent `catalog_skill_count` on every abstention path.
+- `router/schema.json`: JSON Schema request/response contract.
+- Root `AGENTS.md`: agent entrypoint, source-of-truth, licensing, discovery, and validation rules.
+- `tests/test_skill_router.py`: ranking, abstention, host evidence, scope validation, invalid input, duplicate IDs, canonical path safety, response shape, and one-load behavior.
+- Host adapters marked `runtime_tested: false` remain explicitly labeled `discovery-not-runtime-tested`.
 
-README now documents the router invocation and its limits. The root `AGENTS.md` gives agents the canonical source, discovery, licensing, and validation rules.\n\nThis is an initial implementation, not a calibrated production router. The default relevance threshold is provisional; the existing 1,550 seed cases must be used for offline retrieval evaluation before treating ranking quality as established. Host runtime activation remains untested.
+### WP1 — seed-corpus evaluation
 
-### Validation finding and repair
+Implemented:
 
-The first PR CI run passed all 72 unit tests, including the 10 new router tests, but the Agent Skills format validator found duplicate YAML metadata keys in the Android Compose and Minecraft Bedrock guides. The earlier and later upstream review SHAs were retained as separate metadata fields (`previously-reviewed-upstream-head` and `reviewed-upstream-head`) so the history is preserved while the frontmatter remains valid YAML. The full CI suite must pass again on the repaired head before this slice is considered complete.
+- `scripts/evaluate_skill_router.py` evaluates all positive and negative per-skill target pairs in `evaluations/skill-routing-cases.json`.
+- Repeated prompts are scored once and then reused for each labeled target pair; per-skill labels are not collapsed.
+- Reports positive Hit@K and MRR, precision/recall/F1, specificity, false-positive rate, per-skill metrics, and a relevance-threshold sweep.
+- The best threshold is labeled as an in-sample exploratory result, not a held-out estimate.
+- Six unit tests cover target-pair accounting, prompt deduplication, fixture validation, parameter bounds, and this calibration warning.
+- The evaluator runs in the existing Python 3.12/3.13 quality workflow.
+
+### Current constraints
+
+- Seed examples are synthetic and contain repeated prompt templates; they are not independent samples of real user tasks.
+- A negative pair means one named skill should not activate; a different skill may legitimately match the same prompt.
+- No host runtime activation, end-user relevance, or effectiveness conclusion can be drawn from these metrics.
+- The default router threshold remains provisional pending task-diverse held-out data and manual review of false activations.
+- Router discovery remains read-only: no network, shell, skill-script execution, installation, or repository mutation.
+
+### Validation history
+
+The first PR CI run passed the original unit tests but surfaced duplicate YAML frontmatter keys in two existing skill guides. Both upstream review SHAs were preserved under distinct metadata keys. The checksum inventory was refreshed, and subsequent CI on commit `b01c5da99977cc2b838c378dadfd312c3d50ee3b` passed Python 3.12/3.13 unit tests, Agent Skills format, repository/checksum validation, routing fixture validation, workflow security, and zizmor. The new evaluator and its workflow integration require a fresh CI result on the latest PR head.
