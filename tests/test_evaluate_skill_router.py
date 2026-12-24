@@ -82,6 +82,14 @@ class EvaluateSkillRouterTests(unittest.TestCase):
         with self.assertRaises(evaluate_skill_router.EvaluationError):
             evaluate_skill_router.evaluate(self.data, self.documents, top_k=0)
 
+    def test_hard_positive_cases_include_competing_ranked_skills(self) -> None:
+        report = evaluate_skill_router.evaluate(self.data, self.documents, top_k=1)
+        cases = report["hardest_positive_cases"]
+        self.assertTrue(cases)
+        self.assertIn("top_candidates", cases[0])
+        self.assertTrue(cases[0]["top_candidates"])
+        self.assertEqual(cases[0]["top_candidates"][0]["rank"], 1)
+
     def test_best_threshold_is_marked_as_in_sample(self) -> None:
         report = evaluate_skill_router.evaluate(self.data, self.documents)
         self.assertIn("not a held-out estimate", report["best_threshold_on_seed_corpus"]["selection_warning"])
