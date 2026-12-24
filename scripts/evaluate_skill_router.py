@@ -20,6 +20,21 @@ import validate_skill_evaluations  # noqa: E402
 
 
 DEFAULT_THRESHOLDS = (0.03, 0.05, 0.08, 0.10, 0.12, 0.15, 0.20, 0.25, 0.30, 0.40, 0.50, 0.60)
+POSITIVE_PROMPT_PREFIXES = (
+    "A user has the following task: ",
+    "Please review and help complete this request: ",
+    "Investigate and resolve this problem: ",
+    "Plan a safe, repeatable implementation for this requirement: ",
+    "Prepare a verification checklist and evidence report for this capability: ",
+)
+
+
+def _strip_seed_wrapper(prompt: str) -> str:
+    """Remove only the fixed leading templates used by the positive seed corpus."""
+    for prefix in POSITIVE_PROMPT_PREFIXES:
+        if prompt.startswith(prefix):
+            return prompt[len(prefix):].strip()
+    return prompt.strip()
 
 
 class EvaluationError(ValueError):
@@ -132,6 +147,15 @@ def evaluate(
 
     positive_pairs = _target_pairs(data["skills"], ranked_by_prompt, expected_activation=True)
     negative_pairs = _target_pairs(data["skills"], ranked_by_prompt, expected_activation=False)
+    positive_intents_by_skill = {
+        skill["skill_id"]: {
+            _strip_seed_wrapper(case["prompt"]) for case in skill["positive_cases"]
+        }
+        for skill in data["skills"]
+    }
+    distinct_positive_intent_bodies = {
+        intent for intents in positive_intents_by_skill.values() for intent in intents
+    }
     positive_count = len(positive_pairs)
     negative_count = len(negative_pairs)
     if not positive_count or not negative_count:
@@ -191,6 +215,10 @@ def evaluate(
             "distinct_positive_prompts": len({
                 case["prompt"] for skill in data["skills"] for case in skill["positive_cases"]
             }),
+            "positive_intent_bodies_after_template_strip": len(distinct_positive_intent_bodies),
+            "skills_with_multiple_positive_intent_bodies": sum(
+                len(intents) > 1 for intents in positive_intents_by_skill.values()
+            ),
             "distinct_negative_prompts": len({
                 case["prompt"] for skill in data["skills"] for case in skill["negative_cases"]
             }),
@@ -210,6 +238,9 @@ def evaluate(
         "threshold_sweep": sweep,
         "worst_positive_skills": sorted(
             per_skill, key=lambda row: (row["positive_hit_at_k"], row["positive_mrr"], row["skill_id"])
+        )[:10],
+        "highest_negative_activation_skills": sorted(
+            per_skill, key=lambda row: (-row["negative_activation_rate_at_default"], row["skill_id"])
         )[:10],
         "strongest_negative_target_activations": [
             {key: pair[key] for key in ("skill_id", "case_id", "rank", "score", "prompt")}
@@ -264,6 +295,12 @@ def main() -> int:
         best = report["best_threshold_on_seed_corpus"]
         print(f"Evaluated {corpus['positive_target_pairs']} positive and {corpus['negative_target_pairs']} negative target pairs across {corpus['skills']} skills.")
         print(f"Unique prompts: {corpus['distinct_positive_prompts']} positive, {corpus['distinct_negative_prompts']} negative; {corpus['distinct_prompts_scored']} scored after prompt deduplication.")
+        print(
+            f"Positive task bodies after removing the five fixed seed wrappers: "
+            f"{corpus['positive_intent_bodies_after_template_strip']} across "
+            f"{corpus['skills']} skills; "
+            f"{corpus['skills_with_multiple_positive_intent_bodies']} skills have multiple distinct bodies."
+        )
         print(f"Positive retrieval: Hit@{args.top_k}={retrieval['hit_at_k']:.3f}; MRR={retrieval['mean_reciprocal_rank']:.3f}.")
         print(f"Default threshold {default['threshold']:.2f}: precision={default['precision']:.3f}, recall={default['recall']:.3f}, F1={default['f1']:.3f}, false-positive-rate={default['false_positive_rate']:.3f}.")
         print(f"Best in-sample threshold: {best['threshold']:.2f} (precision={best['precision']:.3f}, recall={best['recall']:.3f}, F1={best['f1']:.3f}); this is not held-out evidence.")
@@ -280,6 +317,9 @@ def main() -> int:
                 f"  {row['skill_id']}: Hit@{args.top_k}={row['positive_hit_at_k']:.2f}, "
                 f"MRR={row['positive_mrr']:.3f}"
             )
+        print("Skills with the highest negative-target activation rates:")
+        for row in report["highest_negative_activation_skills"][:5]:
+            print(f"  {row['skill_id']}: {row['negative_activation_rate_at_default']:.2f}")
         print("Strongest negative target activations at the default threshold:")
         for pair in report["strongest_negative_target_activations"][:5]:
             prompt = " ".join(pair["prompt"].split())
