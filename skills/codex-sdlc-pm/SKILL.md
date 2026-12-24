@@ -1,6 +1,6 @@
 ---
 name: codex-sdlc-pm
-description: Plan and control software delivery using scope, milestones, risks, dependencies, stakeholder communication, and evidence-based status.
+description: Coordinate end-to-end, repository-scoped software feature delivery from scope and business analysis through backend/frontend implementation, integration, QA, milestones, dependencies, risks, and evidence-based status.
 license: UNLICENSED
 metadata:
   author: AI-Skill-Library original content

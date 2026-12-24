@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/snowgemm/AI-Skill-Library/blob/main/router/schema.json",
+  "title": "AI-Skill-Library Router Contract",
+  "description": "Stable request/response contract for metadata-only skill discovery. The Python API is implemented in scripts/skill_router.py.",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "query"
+      ],
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1
+        },
+        "host": {
+          "type": "string",
+          "enum": [
+            "codex",
+            "claude",
+            "gemini",
+            "copilot",
+            "grok"
+          ]
+        },
+        "allowed_skill_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          },
+          "uniqueItems": true
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20,
+          "default": 5
+        },
+        "min_score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "default": 0.12
+        }
+      }
+    },
+    "match": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "skill_id",
+        "score",
+        "matched_terms",
+        "description",
+        "domain",
+        "license",
+        "host",
+        "host_directory",
+        "host_runtime_tested",
+        "support_level"
+      ],
+      "properties": {
+        "skill_id": {
+          "type": "string"
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "matched_terms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "description": {
+          "type": "string"
+        },
+        "domain": {
+          "type": "string"
+        },
+        "license": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "host": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "host_directory": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "host_runtime_tested": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "support_level": {
+          "type": "string",
+          "enum": [
+            "discovery-not-runtime-tested",
+            "adapter-declared",
+            "host-not-selected"
+          ]
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "$ref": "#/$defs/request"
+    },
+    {
+      "$ref": "#/$defs/response"
+    }
+  ]
+}

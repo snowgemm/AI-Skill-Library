@@ -55,6 +55,17 @@ Project-scope discovery adapters are documented for Codex, Claude Code, Gemini C
 
 **Important:** host discovery, activation, invocation, and matched effectiveness tests have not yet been run for the advertised host versions. Adapter paths and valid frontmatter are not runtime proof.
 
+## Skill discovery router
+
+An offline, metadata-only discovery router is available:
+
+```bash
+python scripts/skill_router.py "Build and debug an Android app with Kotlin Compose" --host codex
+python scripts/evaluate_skill_router.py --top-k 5
+```
+
+The router ranks canonical skill IDs using field-weighted BM25 over IDs, domains, and SKILL.md frontmatter descriptions. Short explicit negation phrases (such as “without Render” or “rather than monitoring”) apply a bounded score penalty; terms that also occur in the positive part of the same query are protected from that penalty. This remains a lexical heuristic, not full natural-language understanding. The evaluator calls the same scoring pipeline. It does not execute skill content, access the network, install files, or claim host runtime activation. The request/response contract is in [router/schema.json](router/schema.json). The evaluator removes only the five known positive-case wrapper prefixes, scores each distinct task body once, and preserves all per-skill target-pair counts. It reports Hit@K, MRR, precision/recall/F1, pair-level false-positive rate, threshold sweeps, lowest-recall skills, and difficult positive cases with competing results. These are synthetic/offline seed metrics, not host-runtime or real-world effectiveness results; the best threshold on this corpus is in-sample and must not be treated as a held-out estimate.
+
 ## Integrity and evaluation
 
 - [`catalog/current-installed-skills-148.json`](catalog/current-installed-skills-148.json) — current 148-item catalog.

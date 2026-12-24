@@ -1,6 +1,6 @@
 ---
 name: vercel-verification
-description: Verify a Vercel deployment beyond build success, including route health, assets, environment configuration, data connectivity, access control, and regression behavior.
+description: Verify deployed Vercel applications beyond build success, tracing browser-to-API-to-data flows and checking route health, assets, environment configuration, database connectivity, access control, and regression behavior.
 license: UNLICENSED
 metadata:
   author: AI-Skill-Library original content
