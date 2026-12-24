@@ -27,9 +27,9 @@ AI-Skill-Library/
 ├── adapters/
 │   └── host-adapters.json       # host paths + evidence-backed support level
 ├── router/
-│   ├── (see scripts/skill_router.py) # deterministic retrieval/ranking
 │   └── schema.json              # stable request/response contract
 ├── scripts/
+│   ├── skill_router.py          # deterministic metadata-only retrieval/ranking
 │   ├── build_universal.py       # deterministic, non-destructive packaging
 │   └── security_gate.py         # composed existing validators + import checks
 ├── evaluations/
