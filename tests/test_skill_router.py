@@ -106,7 +106,7 @@ class SkillRouterTests(unittest.TestCase):
 
 
     def test_positive_terms_are_not_penalized_when_repeated_in_negation(self) -> None:
-        query = "Review a change set for security without changing unrelated code."
+        query = "Review this code change for security without changing unrelated code."
         self.assertIn("code", skill_router.tokenize(query))
         self.assertNotIn("code", skill_router.negated_tokens(query))
 
