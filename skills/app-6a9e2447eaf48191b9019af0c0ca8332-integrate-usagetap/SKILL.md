@@ -1,6 +1,6 @@
 ---
 name: app-6a9e2447eaf48191b9019af0c0ca8332-integrate-usagetap
-description: Instrument application or agent usage into UsageTap with privacy-minimized events, reliable customer attribution, idempotency, and verified meter semantics.
+description: Integrate UsageTap Meter into server-side applications and AI workflows to instrument, wrap, attribute, and verify LLM provider calls (including OpenAI, Anthropic, and OpenRouter) with privacy-minimized usage events, idempotency, and verified meter semantics.
 license: UNLICENSED
 metadata:
   author: AI-Skill-Library original content
