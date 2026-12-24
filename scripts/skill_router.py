@@ -161,18 +161,26 @@ def load_documents(root: Path | str = ROOT) -> tuple[list[dict[str, Any]], dict[
         domain = item.get("domain", "")
         if not isinstance(domain, str):
             domain = ""
-        # Do not triple-weight a platform/domain noun merely because it appears
-        # in the ID, description, and domain field. Keep domain-only terms once.
-        base_terms = Counter(tokenize(" ".join((skill_id.replace("-", " "), description))))
-        for domain_term in set(tokenize(domain)) - set(base_terms):
-            base_terms[domain_term] = 1
+        # Apply field-aware term weights: distinctive ID tokens are strong,
+        # descriptive prose is normal, and broad domain labels are weak.
+        id_terms = tokenize(skill_id.replace("-", " "))
+        description_terms = tokenize(description)
+        domain_terms = set(tokenize(domain))
+        weighted_terms: Counter[str] = Counter()
+        for term in description_terms:
+            weighted_terms[term] += 1.0
+        for term in id_terms:
+            weighted_terms[term] += 0.25 if term in domain_terms else 1.5
+        for term in domain_terms:
+            if term not in weighted_terms:
+                weighted_terms[term] = 0.25
         documents.append({
             "id": skill_id,
             "domain": domain,
             "description": description,
             "status": item.get("status"),
             "license": item.get("license"),
-            "terms": base_terms,
+            "terms": weighted_terms,
         })
     documents.sort(key=lambda document: document["id"])
     return documents, hosts
