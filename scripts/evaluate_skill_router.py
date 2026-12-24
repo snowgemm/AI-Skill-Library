@@ -86,6 +86,7 @@ def _threshold_metrics(
 def _target_pairs(
     cases: list[dict[str, Any]],
     ranked_by_prompt: dict[str, dict[str, tuple[int, float]]],
+    ranking_prompt_by_original: dict[str, str],
     *,
     expected_activation: bool,
 ) -> list[dict[str, Any]]:
@@ -93,7 +94,8 @@ def _target_pairs(
     for skill in cases:
         field = "positive_cases" if expected_activation else "negative_cases"
         for case in skill[field]:
-            result = ranked_by_prompt[case["prompt"]].get(skill["skill_id"])
+            ranking_prompt = ranking_prompt_by_original[case["prompt"]]
+            result = ranked_by_prompt[ranking_prompt].get(skill["skill_id"])
             rank, score = result if result is not None else (None, 0.0)
             pairs.append({
                 "skill_id": skill["skill_id"],
@@ -128,12 +130,17 @@ def evaluate(
         raise EvaluationError("Invalid seed corpus: " + "; ".join(errors[:10]))
 
     ranked_by_prompt: dict[str, dict[str, tuple[int, float]]] = {}
-    all_prompts = {
-        case["prompt"]
-        for skill in data["skills"]
-        for field in ("positive_cases", "negative_cases")
-        for case in skill[field]
-    }
+    ranking_prompt_by_original: dict[str, str] = {}
+    for skill in data["skills"]:
+        for field in ("positive_cases", "negative_cases"):
+            for case in skill[field]:
+                original = case["prompt"]
+                # Strip only known artificial positive-case wrappers; negative
+                # prompts are preserved exactly as authored.
+                canonical = _strip_seed_wrapper(original) if field == "positive_cases" else original
+                ranking_prompt_by_original[original] = canonical
+
+    all_prompts = set(ranking_prompt_by_original.values())
     for prompt in sorted(all_prompts):
         ranked = skill_router.rank_documents(
             skill_router.tokenize(prompt),
@@ -145,8 +152,12 @@ def evaluate(
             for position, (score, item) in enumerate(ranked, start=1)
         }
 
-    positive_pairs = _target_pairs(data["skills"], ranked_by_prompt, expected_activation=True)
-    negative_pairs = _target_pairs(data["skills"], ranked_by_prompt, expected_activation=False)
+    positive_pairs = _target_pairs(
+        data["skills"], ranked_by_prompt, ranking_prompt_by_original, expected_activation=True
+    )
+    negative_pairs = _target_pairs(
+        data["skills"], ranked_by_prompt, ranking_prompt_by_original, expected_activation=False
+    )
     positive_intents_by_skill = {
         skill["skill_id"]: {
             _strip_seed_wrapper(case["prompt"]) for case in skill["positive_cases"]
@@ -205,7 +216,7 @@ def evaluate(
 
     hardest_positive_cases = []
     for pair in positive_pairs:
-        ranked_for_prompt = ranked_by_prompt[pair["prompt"]]
+        ranked_for_prompt = ranked_by_prompt[ranking_prompt_by_original[pair["prompt"]]]
         top_candidates = sorted(
             ranked_for_prompt.items(),
             key=lambda item: (item[1][0], item[0]),
@@ -241,6 +252,10 @@ def evaluate(
             "negative_target_pairs": negative_count,
             "distinct_positive_prompts": len({
                 case["prompt"] for skill in data["skills"] for case in skill["positive_cases"]
+            }),
+            "distinct_positive_scoring_queries": len({
+                _strip_seed_wrapper(case["prompt"])
+                for skill in data["skills"] for case in skill["positive_cases"]
             }),
             "positive_intent_bodies_after_template_strip": len(distinct_positive_intent_bodies),
             "skills_with_multiple_positive_intent_bodies": sum(
@@ -322,7 +337,12 @@ def main() -> int:
         default = report["default_threshold_metrics"]
         best = report["best_threshold_on_seed_corpus"]
         print(f"Evaluated {corpus['positive_target_pairs']} positive and {corpus['negative_target_pairs']} negative target pairs across {corpus['skills']} skills.")
-        print(f"Unique prompts: {corpus['distinct_positive_prompts']} positive, {corpus['distinct_negative_prompts']} negative; {corpus['distinct_prompts_scored']} scored after prompt deduplication.")
+        print(
+            f"Positive prompts: {corpus['distinct_positive_prompts']} original cases, "
+            f"{corpus['distinct_positive_scoring_queries']} distinct task bodies after wrapper removal; "
+            f"{corpus['distinct_negative_prompts']} distinct negative prompts; "
+            f"{corpus['distinct_prompts_scored']} total canonical queries scored."
+        )
         print(
             f"Positive task bodies after removing the five fixed seed wrappers: "
             f"{corpus['positive_intent_bodies_after_template_strip']} across "
