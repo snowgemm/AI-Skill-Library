@@ -4,7 +4,9 @@ e862fc4a60d44ded09ff65c17035327ded9980f6  .github/workflows/upstream-registry.ym
 4d3aa363cc3f8d9004aff200ddf3c6640854acc7  adapters/host-adapters.json
 52553daa3f98d03aa30b774a3d263069814bb5e9  adapters/HOST-COMPATIBILITY.md
 1c0d30e9a4769fe45412b043e029f1bb68389867  adapters/README.md
+e05ad88d3e7f1da11c6e8fc264855804183e9138  ARCHITECTURE-V2-PLAN.md
 b33207b4572d516a0051654702024fab20022839  archive/legacy-biohub-esmfold2-SKILL.md
+e79eafedea0cf1450644a5803b7e33f7f3ae76e2  AUDIT-2026-12-24.md
 699950e847220a2968c6028f7b848b9ef8423810  catalog/chatgpt-installed-skills-125.csv
 884c8f4123027cb881dc2f57bc4c4df016933663  catalog/chatgpt-installed-skills-125.json
 b1d7576ae40b2f49f5720a08d7c51dd561f649ee  catalog/current-installed-skills-148.json
@@ -31,6 +33,7 @@ d4fe1d80283769c81c5290f92bf78085813c73dc  MANIFEST.json
 5087c97301035560d6e41f0dcdfd82a3fce437b4  README.md
 f62ce0c56db2b5d134cff98f7fb1625023cd2874  requirements-dev.txt
 c48f75481b478f5f8023430d59ed30d4a043176b  scripts/install_skills.py
+921941cab3c811767a671b4d896dbefc88fef646  scripts/skill_router.py
 9364e385bd4ea8cac4b7aed12bc217f34cc816b9  scripts/update_checksums.py
 ba0e520130787ebbb486cc00fb40a1c374b810a9  scripts/validate_repository.py
 898017ee2fe619ab89eb6134d63b67d47f49ad8b  scripts/validate_skill_evaluations.py
@@ -38,7 +41,7 @@ ba0e520130787ebbb486cc00fb40a1c374b810a9  scripts/validate_repository.py
 7bd59604ed2e79c010629aad36ce7750fe711302  scripts/validate_workflow_security.py
 1bd0ae359e1fb840a042d72f480f04c32640c353  SECURITY.md
 c55a13a5ef6cd1ff3a585e4863b9dff329bf0691  skills/ai-codex-usage/SKILL.md
-12f37da194a5e00f2ffde974d6bb52b354952142  skills/android-compose-engineering/SKILL.md
+0a74d21e587d1c55c497dc9802b713f4440d6484  skills/android-compose-engineering/SKILL.md
 b76e2b5b5d53288b59abdafa27a2d0158f450d01  skills/android-intent-security/SKILL.md
 4e8bf40c668781d6519055cd3cebf3e788473560  skills/app-6a9e2447eaf48191b9019af0c0ca8332-integrate-usagetap/SKILL.md
 e1adccd845fd1a8d05c2c2970c7e484294013a79  skills/auth0-authentication/SKILL.md
@@ -101,7 +104,7 @@ e31913749e03bf219bceabb7a43fab698caa2701  skills/game-development-studio-game-de
 3164bdfff53d5630a7e8ae7ef863d1b7e81dc5cc  skills/game-development-studio-game-performance-optimization/SKILL.md
 4a53138a0544c904621ecf8d54a6cd6f79df15c0  skills/game-development-studio-game-visual-debugging/SKILL.md
 49ededa8fd1e9fa211e533e25838ffc6e89eaba3  skills/gh-review-loop/SKILL.md
-dc4ed71a9701d07ab8b7cc480a67f1f4253b7c16  skills/minecraft-bedrock-addon/SKILL.md
+91f7aa71c5366e604e577c3f88dab453aeb250d6  skills/minecraft-bedrock-addon/SKILL.md
 c0fa76a43ff8c4e4ee3ac93628b6dcccbfadfe23  skills/plugin-management-plugin-management/SKILL.md
 7a48fd00ef99883d06870a4214790f73dbe84f29  skills/project-engineering-workflow/SKILL.md
 97e7bee8f58ef39f58753bb799f0029eef683d31  skills/render-background-workers/SKILL.md
@@ -200,6 +203,7 @@ e26450fef01748395831da5163de0b5193796989  sources/UPSTREAM-AUDIT-2026-12-08.md
 2f457cbe852edd68f3ba98e54375ba4f440c5b9c  tests/test_installer.py
 823153fe5c3f6b4df76c729a4554c05680ac62ed  tests/test_repository_integrity.py
 5d8990aa3b6e7c9ac07668429716cfce7af24c43  tests/test_skill_evaluations.py
+7fdf73e8346a474f860464be127dd71258d3a88a  tests/test_skill_router.py
 ca4c0a711c6fe2b86d833708397ca7a2c8f2d00f  tests/test_validate_skills.py
 72c80b297fbbcf27583f384ac11ccab342581094  tests/test_workflow_security.py
 929b535efaa68f6a22cec5209b4866b9e213a43d  TRAINING-GUIDE.md
