@@ -55,6 +55,16 @@ Project-scope discovery adapters are documented for Codex, Claude Code, Gemini C
 
 **Important:** host discovery, activation, invocation, and matched effectiveness tests have not yet been run for the advertised host versions. Adapter paths and valid frontmatter are not runtime proof.
 
+## Skill discovery router
+
+An initial offline, metadata-only discovery router is available:
+
+```bash
+python scripts/skill_router.py "Build and debug an Android app with Kotlin Compose" --host codex
+```
+
+It ranks canonical skill IDs from catalogue metadata and SKILL.md frontmatter descriptions. It does not execute skill content, access the network, install files, or claim host runtime activation. The request/response contract is in [router/schema.json](router/schema.json). The default relevance threshold is provisional; seed-corpus retrieval metrics must be reviewed before relying on it as a calibrated production router.
+
 ## Integrity and evaluation
 
 - [`catalog/current-installed-skills-148.json`](catalog/current-installed-skills-148.json) — current 148-item catalog.
