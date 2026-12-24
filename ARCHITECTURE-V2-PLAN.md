@@ -128,14 +128,16 @@ Implemented on this branch:
 - Evaluator shares the production router's tokenizer and ranking pipeline.
 - Runs in CI on Python 3.12 and 3.13; deterministic metric parity is required.
 
-### Observed seed baseline
+### Observed seed baseline — CI run 51654857652
 
-On commit a96aae9f7f2737fffbc16374a0ec521842b4d5a4, both Python versions produced the same weighted/negation-aware result:
+After stripping the five fixed positive-case wrappers, scoring 467 distinct positive task bodies and 203 distinct negative prompts (670 canonical queries total), both Python 3.12 and 3.13 produced identical metrics:
 
-- Hit@5: 75.4%; MRR: 0.624.
-- At the default threshold 0.12: precision 96.4%, recall 75.4%, F1 0.846, and negative-target pair FPR 2.8%.
-- Raising the threshold to 0.25 increased in-sample F1 slightly to 0.849 while lowering recall to 75.2%; this is not held-out calibration evidence.
-- The subsequent fix protects positively requested terms from false negation penalties; its effect must be read from the next successful CI run before updating these numbers.
+- 775 positive and 775 negative per-skill target pairs across 155 skills.
+- Hit@5: 78.3%; MRR: 0.642.
+- At the default threshold 0.12: precision 96.5%, recall 78.3%, F1 0.865, and negative-target pair FPR 2.8%.
+- The best in-sample threshold was 0.25 (precision 97.4%, recall 78.2%, F1 0.868, pair-FPR 2.1%). The small F1 increase is not held-out evidence, so the default remains 0.12.
+- Four descriptions were clarified against their actual guide workflows (UsageTap integration, Codex SDLC project delivery, Codex code review, and Vercel deployment verification). No license state or skill body was changed.
+- Five skills still have zero Hit@5 in this seed run; the evaluator now reports hardest positive cases and competing ranked skills rather than hiding those failures in aggregate metrics.
 
 ### Current constraints
 
@@ -147,4 +149,4 @@ On commit a96aae9f7f2737fffbc16374a0ec521842b4d5a4, both Python versions produce
 
 ### Validation history
 
-The first PR CI run passed the original unit tests but surfaced duplicate YAML frontmatter keys in two existing skill guides. Both upstream review SHAs were preserved under distinct metadata keys. The checksum inventory was refreshed, and subsequent CI on commit `b01c5da99977cc2b838c378dadfd312c3d50ee3b` passed Python 3.12/3.13 unit tests, Agent Skills format, repository/checksum validation, routing fixture validation, workflow security, and zizmor. The new evaluator and its workflow integration require a fresh CI result on the latest PR head.
+The first PR CI run surfaced duplicate YAML frontmatter keys in two existing skill guides. Both upstream review SHAs were preserved under distinct metadata keys. The checksum inventory is refreshed on every update. The latest CI run 51654857652 passed 92 unit tests on Python 3.12 and 3.13, Agent Skills format, repository/checksum validation, routing fixture validation, the full router evaluation, workflow security, and zizmor. Both Python versions produced identical benchmark metrics.
