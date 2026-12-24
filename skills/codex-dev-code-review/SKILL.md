@@ -1,6 +1,6 @@
 ---
 name: codex-dev-code-review
-description: Perform repository-aware code review in Codex with prioritized findings, precise locations, and regression/security analysis.
+description: Review repository change sets and patches for correctness, regressions, security, maintainability, and test coverage; provide prioritized, precise findings without changing unrelated code.
 license: UNLICENSED
 metadata:
   author: AI-Skill-Library original content
