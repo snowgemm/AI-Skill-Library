@@ -27,7 +27,7 @@ AI-Skill-Library/
 ├── adapters/
 │   └── host-adapters.json       # host paths + evidence-backed support level
 ├── router/
-│   ├── skill_router.py          # deterministic retrieval/ranking
+│   ├── (see scripts/skill_router.py) # deterministic retrieval/ranking
 │   └── schema.json              # stable request/response contract
 ├── scripts/
 │   ├── build_universal.py       # deterministic, non-destructive packaging
@@ -114,11 +114,13 @@ This plan is intentionally staged. The first code change should be a metadata-on
 Implemented on the audit branch:
 
 - `scripts/skill_router.py`: offline BM25 retrieval over canonical catalogue records and SKILL.md frontmatter descriptions.
+- `router/schema.json`: JSON Schema contract for request and response objects.
+- Root `AGENTS.md`: concise repository entrypoint, discovery guidance, licensing constraints, and required validation.
 - `tests/test_skill_router.py`: ranking, abstention, host evidence, scope validation, invalid input, duplicate IDs, and canonical-path safety.
 - Router output explicitly labels adapters whose `runtime_tested` value is false as `discovery-not-runtime-tested`.
 - Routing does not load instruction bodies into the scoring index, access the network, execute scripts, or install files.
 
-This is an initial implementation, not a calibrated production router. The default relevance threshold is provisional; the existing 1,550 seed cases must be used for offline retrieval evaluation before treating ranking quality as established. Host runtime activation remains untested.
+README now documents the router invocation and its limits. The root `AGENTS.md` gives agents the canonical source, discovery, licensing, and validation rules.\n\nThis is an initial implementation, not a calibrated production router. The default relevance threshold is provisional; the existing 1,550 seed cases must be used for offline retrieval evaluation before treating ranking quality as established. Host runtime activation remains untested.
 
 ### Validation finding and repair
 
