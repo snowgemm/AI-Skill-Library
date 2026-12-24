@@ -57,13 +57,14 @@ Project-scope discovery adapters are documented for Codex, Claude Code, Gemini C
 
 ## Skill discovery router
 
-An initial offline, metadata-only discovery router is available:
+An offline, metadata-only discovery router is available:
 
 ```bash
 python scripts/skill_router.py "Build and debug an Android app with Kotlin Compose" --host codex
+python scripts/evaluate_skill_router.py --top-k 5
 ```
 
-It ranks canonical skill IDs from catalogue metadata and SKILL.md frontmatter descriptions. It does not execute skill content, access the network, install files, or claim host runtime activation. The request/response contract is in [router/schema.json](router/schema.json). The default relevance threshold is provisional; seed-corpus retrieval metrics must be reviewed before relying on it as a calibrated production router.
+The router ranks canonical skill IDs from catalogue metadata and SKILL.md frontmatter descriptions. It does not execute skill content, access the network, install files, or claim host runtime activation. The request/response contract is in [router/schema.json](router/schema.json). The evaluator measures target-skill retrieval on positive seed cases and unwanted activation on negative target pairs, sweeping relevance thresholds. It deduplicates repeated prompts for scoring while preserving per-skill target-pair counts. These are synthetic/offline seed metrics, not host-runtime or real-world effectiveness results; the best threshold on this corpus is in-sample and must not be treated as a held-out estimate.
 
 ## Integrity and evaluation
 
