@@ -34,7 +34,7 @@ d4fe1d80283769c81c5290f92bf78085813c73dc  MANIFEST.json
 afad9cce657ce2d823be604e851dd357cd67ba11  README.md
 f62ce0c56db2b5d134cff98f7fb1625023cd2874  requirements-dev.txt
 d11958739fd81b067772386931d930f785d5bd49  router/schema.json
-29bdc5468f6e76b1c8890cf4a963aa64c48260eb  scripts/evaluate_skill_router.py
+fdb0a39984f4433e90b18bb1ae2a807e821d7ade  scripts/evaluate_skill_router.py
 c48f75481b478f5f8023430d59ed30d4a043176b  scripts/install_skills.py
 16dd5a5e91e83507fb4ac516d3a1c58c26bfcb4f  scripts/skill_router.py
 9364e385bd4ea8cac4b7aed12bc217f34cc816b9  scripts/update_checksums.py
@@ -203,7 +203,7 @@ bd79ed00a513fd2f043df0c773f543ebd979d762  skills/vibecoder-vibe-coding-prompts/S
 078984dea890f7d8147a83a35deb8b69c94cf925  sources/SOURCE-VERIFICATION.md
 e26450fef01748395831da5163de0b5193796989  sources/UPSTREAM-AUDIT-2026-12-08.md
 935b47544d09f1ffdb2dc8ead2e2b8bb54182210  tests/test_catalog_metadata.py
-b1170be8b04160c9a6f45c840c2f8a540c964b67  tests/test_evaluate_skill_router.py
+4ac349609c769a56335716d466d95dc89efbfcfb  tests/test_evaluate_skill_router.py
 2f457cbe852edd68f3ba98e54375ba4f440c5b9c  tests/test_installer.py
 823153fe5c3f6b4df76c729a4554c05680ac62ed  tests/test_repository_integrity.py
 5d8990aa3b6e7c9ac07668429716cfce7af24c43  tests/test_skill_evaluations.py
