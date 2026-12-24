@@ -109,28 +109,33 @@ This plan is intentionally staged. The first code change should be a metadata-on
 
 ## Implementation status — 2026-12-24
 
-### WP1 — routing foundation (initial implementation)
+### WP1 — routing foundation
 
 Implemented on this branch:
 
-- `scripts/skill_router.py`: offline BM25 retrieval over canonical catalogue IDs, domains, and SKILL.md frontmatter descriptions.
-- `rank_documents()` exposes the same deterministic ranking pipeline to the router and evaluator.
-- The router loads the catalogue/frontmatter once per request and returns a schema-consistent `catalog_skill_count` on every abstention path.
-- `router/schema.json`: JSON Schema request/response contract.
-- Root `AGENTS.md`: agent entrypoint, source-of-truth, licensing, discovery, and validation rules.
-- `tests/test_skill_router.py`: ranking, abstention, host evidence, scope validation, invalid input, duplicate IDs, canonical path safety, response shape, and one-load behavior.
-- Host adapters marked `runtime_tested: false` remain explicitly labeled `discovery-not-runtime-tested`.
+- Offline, deterministic, metadata-only BM25 over canonical skill IDs, domains, and frontmatter descriptions.
+- Distinctive ID terms receive more weight than broad domain labels; repeated domain words are not accidentally tripled.
+- Explicit short negation phrases are handled with a bounded penalty. A term also present in the positive query is not treated as excluded.
+- Stable tie-breaking by canonical skill ID, calibrated abstention left provisional, and consistent response shape on all return paths.
+- No network access, shell execution, script execution, skill installation, or repository mutation during routing.
 
 ### WP1 — seed-corpus evaluation
 
-Implemented:
+- Evaluates 775 positive and 775 negative per-(prompt, target-skill) pairs across 155 skills.
+- The five fixed positive wrappers are removed for an intent-diversity diagnostic; the seed set contains 467 distinct positive task bodies and 78 skills with multiple bodies.
+- Repeated prompts are scored once, then expanded back into per-skill target pairs.
+- Reports Hit@K, MRR, precision/recall/F1, pair-level false-positive rate, threshold sweep, per-skill failure rates, hardest positive target cases, and competing top-ranked skills.
+- Evaluator shares the production router's tokenizer and ranking pipeline.
+- Runs in CI on Python 3.12 and 3.13; deterministic metric parity is required.
 
-- `scripts/evaluate_skill_router.py` evaluates all positive and negative per-skill target pairs in `evaluations/skill-routing-cases.json`.
-- Repeated prompts are scored once and then reused for each labeled target pair; per-skill labels are not collapsed.
-- Reports positive Hit@K and MRR, precision/recall/F1, specificity, false-positive rate, per-skill metrics, and a relevance-threshold sweep.
-- The best threshold is labeled as an in-sample exploratory result, not a held-out estimate.
-- Six unit tests cover target-pair accounting, prompt deduplication, fixture validation, parameter bounds, and this calibration warning.
-- The evaluator runs in the existing Python 3.12/3.13 quality workflow.
+### Observed seed baseline
+
+On commit a96aae9f7f2737fffbc16374a0ec521842b4d5a4, both Python versions produced the same weighted/negation-aware result:
+
+- Hit@5: 75.4%; MRR: 0.624.
+- At the default threshold 0.12: precision 96.4%, recall 75.4%, F1 0.846, and negative-target pair FPR 2.8%.
+- Raising the threshold to 0.25 increased in-sample F1 slightly to 0.849 while lowering recall to 75.2%; this is not held-out calibration evidence.
+- The subsequent fix protects positively requested terms from false negation penalties; its effect must be read from the next successful CI run before updating these numbers.
 
 ### Current constraints
 
