@@ -46,7 +46,7 @@ ba0e520130787ebbb486cc00fb40a1c374b810a9  scripts/validate_repository.py
 c55a13a5ef6cd1ff3a585e4863b9dff329bf0691  skills/ai-codex-usage/SKILL.md
 0a74d21e587d1c55c497dc9802b713f4440d6484  skills/android-compose-engineering/SKILL.md
 b76e2b5b5d53288b59abdafa27a2d0158f450d01  skills/android-intent-security/SKILL.md
-4e8bf40c668781d6519055cd3cebf3e788473560  skills/app-6a9e2447eaf48191b9019af0c0ca8332-integrate-usagetap/SKILL.md
+b6ccdbae6c7eae31b1eb1eb4866c1330909f2123  skills/app-6a9e2447eaf48191b9019af0c0ca8332-integrate-usagetap/SKILL.md
 e1adccd845fd1a8d05c2c2970c7e484294013a79  skills/auth0-authentication/SKILL.md
 385d8365417e096390a5c1da72748a2356dec8fe  skills/biohub-esm-atlas/SKILL.md
 1e7411d800fe5001ad0ad7c483268942df6e23f9  skills/biohub-esm-esmfold2/SKILL.md
@@ -59,7 +59,7 @@ b627a2b83577adc1619091c38fa9e6fef0e10e2d  skills/coderabbit-learnings-curator/SK
 24b9604d3b395f5eb14bbcf29ecb57c4aae2f54b  skills/codex-coordinator/SKILL.md
 28fe62a995600a6295511f472ea2b00d174e4090  skills/codex-cost/SKILL.md
 b180842981f090afaeeb01838eec20e861221d06  skills/codex-dev-bug-investigation/SKILL.md
-22519dc0f3845e2661a99a6caf1564a19c23ff61  skills/codex-dev-code-review/SKILL.md
+216212dd479829ca08828f6b5e015186cf7b6009  skills/codex-dev-code-review/SKILL.md
 0086c8705863e234c520c8017d77c69ff0334e80  skills/codex-dev-comprehensive-qa/SKILL.md
 76eaf43142019d732a971486a8fd1a45a23cf106  skills/codex-dev-create-agent-instructions/SKILL.md
 9b63b2b4d1278ccf466f1bdd5d92ef023654fe38  skills/codex-dev-feature-development/SKILL.md
@@ -74,7 +74,7 @@ fc80f4022d2dcc2698a02bac75f23fd14b0eb32d  skills/codex-material-themes-choose-co
 20b9f56b89fa95d759cc91838f524f378c2e54d1  skills/codex-sdlc-ba/SKILL.md
 16c959a37437c41247a62177de02fb8a38005477  skills/codex-sdlc-backend/SKILL.md
 32483ea2222328f8c3a448a70670566247485388  skills/codex-sdlc-frontend/SKILL.md
-185440456594279fd6b253f7e0f4b8b07482e21b  skills/codex-sdlc-pm/SKILL.md
+41c48a33fe4a981b2f4488066aae8a17c6c008e1  skills/codex-sdlc-pm/SKILL.md
 49f9f20e05899a8e0d59ea6d5a03311b26165eb5  skills/codex-sdlc-po/SKILL.md
 d360fef744e5e8167a0bbae57049ab150cf3a42f  skills/codex-sdlc-qc/SKILL.md
 80d11ca34e64db0451df28b8df8bd7a2b5ac9dcb  skills/codex-sdlc-setup/SKILL.md
@@ -171,7 +171,7 @@ c4e3f7c2fd03911ff129bb2ca3ac856101974434  skills/vercel-vercel-functions/SKILL.m
 a6b93c350072acb88896e8b26dbf0a6eaa03c021  skills/vercel-vercel-sandbox/SKILL.md
 c3911a592dc031072ab91fc0ad3d92f6c3ff2300  skills/vercel-vercel-services/SKILL.md
 20c9f35c8ba2e3aaab3d6dd0df1b372dd73c800e  skills/vercel-vercel-storage/SKILL.md
-db0339a00acffa785a6ed0b7e961d2f3380ed435  skills/vercel-verification/SKILL.md
+90fe71117d2d81249c2b408e4648056abc4b325a  skills/vercel-verification/SKILL.md
 36c782c855e3a60a96f111dd38c2cbfc1fea40a6  skills/vercel-workflow/SKILL.md
 0ecd03365b681aca5225c6377f88b7bd70696e0d  skills/vibecoder-ai-coding-tools-guide/SKILL.md
 f1c609dbe0de74c036d7c72ee46458d89bb61fd5  skills/vibecoder-ai-features-builder/SKILL.md
