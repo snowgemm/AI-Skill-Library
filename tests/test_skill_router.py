@@ -90,6 +90,45 @@ class SkillRouterTests(unittest.TestCase):
             skill_router.route("Android Compose", root=self.root)
         self.assertEqual(loader.call_count, 1)
 
+
+    def test_explicitly_negated_terms_are_separated_from_query_terms(self) -> None:
+        query = "Configure a generic MCP server without Render."
+        self.assertIn("mcp", skill_router.tokenize(query))
+        self.assertNotIn("render", skill_router.tokenize(query))
+        self.assertIn("render", skill_router.negated_tokens(query))
+
+    def test_contrast_clause_keeps_following_positive_terms(self) -> None:
+        query = "Do not use Render, but create a Minecraft Bedrock pack."
+        self.assertNotIn("render", skill_router.tokenize(query))
+        self.assertIn("minecraft", skill_router.tokenize(query))
+        self.assertIn("render", skill_router.negated_tokens(query))
+
+    def test_negated_skill_concepts_are_downranked(self) -> None:
+        documents = [
+            {
+                "id": "render-mcp",
+                "domain": "Render",
+                "description": "Set up Render MCP access for coding agents.",
+                "license": "UNLICENSED",
+                "terms": Counter(skill_router.tokenize("render-mcp Render Set up Render MCP access coding agents")),
+            },
+            {
+                "id": "generic-mcp",
+                "domain": "Developer tools",
+                "description": "Configure generic MCP servers for local filesystem tools.",
+                "license": "MIT",
+                "terms": Counter(skill_router.tokenize("generic-mcp developer tools Configure generic MCP servers local filesystem tools")),
+            },
+        ]
+        query = "Configure a generic MCP server for filesystem access without Render."
+        ranked = skill_router.rank_documents(
+            skill_router.tokenize(query),
+            documents,
+            negated_terms=skill_router.negated_tokens(query),
+        )
+        scores = {document["id"]: score for score, document in ranked}
+        self.assertLess(scores["render-mcp"], scores["generic-mcp"])
+
     def test_invalid_limit_is_rejected(self) -> None:
         with self.assertRaises(skill_router.RouterError):
             skill_router.route("Android", root=self.root, limit=0)
