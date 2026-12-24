@@ -7,7 +7,7 @@ metadata:
   version: "1.2.0"
   upstream: https://github.com/Mojang/minecraft-creator-tools
   upstream-commit: a8f2cd2fc7aa7e7e075dbf54a4597319aa8b71e1
-  reviewed-upstream-head: 87de99d4088885fea053e99779ef749d8703c720
+  previously-reviewed-upstream-head: 87de99d4088885fea053e99779ef749d8703c720
   reviewed-upstream-head: 114ebc99f31ba2fd37e7daf71643ea1c9f940fd6
 ---
 
