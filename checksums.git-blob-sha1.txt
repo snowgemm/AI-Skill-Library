@@ -36,7 +36,7 @@ f62ce0c56db2b5d134cff98f7fb1625023cd2874  requirements-dev.txt
 d11958739fd81b067772386931d930f785d5bd49  router/schema.json
 d36bb45968f744f05ef43fdb7f326e157160a34d  scripts/evaluate_skill_router.py
 c48f75481b478f5f8023430d59ed30d4a043176b  scripts/install_skills.py
-88270d5204e74974056890d4425457f63459b0bc  scripts/skill_router.py
+037c21182ecf6e110dce3d8c4583f514321f715a  scripts/skill_router.py
 9364e385bd4ea8cac4b7aed12bc217f34cc816b9  scripts/update_checksums.py
 ba0e520130787ebbb486cc00fb40a1c374b810a9  scripts/validate_repository.py
 898017ee2fe619ab89eb6134d63b67d47f49ad8b  scripts/validate_skill_evaluations.py
@@ -207,7 +207,7 @@ e26450fef01748395831da5163de0b5193796989  sources/UPSTREAM-AUDIT-2026-12-08.md
 2f457cbe852edd68f3ba98e54375ba4f440c5b9c  tests/test_installer.py
 823153fe5c3f6b4df76c729a4554c05680ac62ed  tests/test_repository_integrity.py
 5d8990aa3b6e7c9ac07668429716cfce7af24c43  tests/test_skill_evaluations.py
-894bfefe0ebbbb2c3d1c6fecdbcd63570a25c9f9  tests/test_skill_router.py
+0c2bf2f34288287fc515094c24dd9efa6de04d4e  tests/test_skill_router.py
 ca4c0a711c6fe2b86d833708397ca7a2c8f2d00f  tests/test_validate_skills.py
 72c80b297fbbcf27583f384ac11ccab342581094  tests/test_workflow_security.py
 929b535efaa68f6a22cec5209b4866b9e213a43d  TRAINING-GUIDE.md
