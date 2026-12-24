@@ -71,6 +71,9 @@ def _parse_query_tokens(text: str) -> tuple[list[str], set[str]]:
             if len(token) > 1 and token not in STOP_WORDS:
                 positive.append(token)
             index += 1
+    # A term explicitly requested elsewhere in the same task must remain
+    # eligible. This avoids penalizing "review code ... without changing code".
+    negated.difference_update(positive)
     return positive, negated
 
 
