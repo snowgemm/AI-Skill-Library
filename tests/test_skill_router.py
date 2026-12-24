@@ -104,6 +104,22 @@ class SkillRouterTests(unittest.TestCase):
         self.assertIn("minecraft", skill_router.tokenize(query))
         self.assertIn("render", skill_router.negated_tokens(query))
 
+
+    def test_rather_than_negates_the_rejected_action(self) -> None:
+        query = "Create a scheduled Render Cron Job rather than monitor it."
+        self.assertNotIn("monitor", skill_router.tokenize(query))
+        self.assertIn("monitor", skill_router.negated_tokens(query))
+
+    def test_instead_of_negates_the_rejected_platform(self) -> None:
+        query = "Configure public DNS instead of Render private networking."
+        self.assertNotIn("render", skill_router.tokenize(query))
+        self.assertIn("render", skill_router.negated_tokens(query))
+
+    def test_domain_does_not_duplicate_terms_already_in_id_and_description(self) -> None:
+        documents, _ = skill_router.load_documents(self.root)
+        android = next(item for item in documents if item["id"] == "android-compose")
+        self.assertEqual(android["terms"]["android"], 2)
+
     def test_negated_skill_concepts_are_downranked(self) -> None:
         documents = [
             {
