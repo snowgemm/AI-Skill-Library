@@ -118,42 +118,12 @@
       }
     }
   },
-  "request": {
-    "$ref": "#/$defs/request"
-  },
-  "response": {
-    "type": "object",
-    "additionalProperties": false,
-    "required": [
-      "query",
-      "matches",
-      "abstained",
-      "reason",
-      "catalog_skill_count"
-    ],
-    "properties": {
-      "query": {
-        "type": "string"
-      },
-      "matches": {
-        "type": "array",
-        "items": {
-          "$ref": "#/$defs/match"
-        }
-      },
-      "abstained": {
-        "type": "boolean"
-      },
-      "reason": {
-        "type": [
-          "string",
-          "null"
-        ]
-      },
-      "catalog_skill_count": {
-        "type": "integer",
-        "minimum": 0
-      }
+  "oneOf": [
+    {
+      "$ref": "#/$defs/request"
+    },
+    {
+      "$ref": "#/$defs/response"
     }
-  }
+  ]
 }
