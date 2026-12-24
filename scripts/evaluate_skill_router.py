@@ -203,9 +203,36 @@ def evaluate(
     ]
     false_examples.sort(key=lambda pair: (-pair["score"], pair["skill_id"], pair["case_id"]))
 
+    hardest_positive_cases = []
+    for pair in positive_pairs:
+        ranked_for_prompt = ranked_by_prompt[pair["prompt"]]
+        top_candidates = sorted(
+            ranked_for_prompt.items(),
+            key=lambda item: (item[1][0], item[0]),
+        )[:top_k]
+        hardest_positive_cases.append({
+            "skill_id": pair["skill_id"],
+            "case_id": pair["case_id"],
+            "rank": pair["rank"],
+            "score": round(pair["score"], 6),
+            "prompt": pair["prompt"],
+            "top_candidates": [
+                {"skill_id": skill_id, "rank": result[0], "score": round(result[1], 6)}
+                for skill_id, result in top_candidates
+            ],
+        })
+    hardest_positive_cases.sort(
+        key=lambda pair: (
+            pair["rank"] is not None,
+            -(pair["rank"] or 0),
+            pair["skill_id"],
+            pair["case_id"],
+        )
+    )
+
     return {
         "evaluation_status": "seed_cases_only_not_runtime_tested",
-        "method": "BM25 over canonical skill IDs, domains, and SKILL.md frontmatter descriptions, with a 0.10 score multiplier when a document overlaps an explicitly negated query term",
+        "method": "BM25 over canonical skill IDs, domains, and SKILL.md frontmatter descriptions, with a 0.10 score multiplier for explicitly negated terms not also present in positive query text",
         "top_k": top_k,
         "catalog_skill_count": len(documents),
         "corpus": {
@@ -239,6 +266,7 @@ def evaluate(
         "worst_positive_skills": sorted(
             per_skill, key=lambda row: (row["positive_hit_at_k"], row["positive_mrr"], row["skill_id"])
         )[:10],
+        "hardest_positive_cases": hardest_positive_cases[:20],
         "highest_negative_activation_skills": sorted(
             per_skill, key=lambda row: (-row["negative_activation_rate_at_default"], row["skill_id"])
         )[:10],
@@ -317,6 +345,11 @@ def main() -> int:
                 f"  {row['skill_id']}: Hit@{args.top_k}={row['positive_hit_at_k']:.2f}, "
                 f"MRR={row['positive_mrr']:.3f}"
             )
+        print("Hardest positive target cases:")
+        for pair in report["hardest_positive_cases"][:5]:
+            rank = str(pair["rank"]) if pair["rank"] is not None else "not ranked"
+            top_ids = ", ".join(item["skill_id"] for item in pair["top_candidates"][:3])
+            print(f"  {pair['skill_id']}: target-rank={rank}; top={top_ids}")
         print("Skills with the highest negative-target activation rates:")
         for row in report["highest_negative_activation_skills"][:5]:
             print(f"  {row['skill_id']}: {row['negative_activation_rate_at_default']:.2f}")
