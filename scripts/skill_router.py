@@ -150,35 +150,10 @@ def _bm25(query_terms: list[str], document: dict[str, Any], idf: dict[str, float
     return score / (score + math.sqrt(max(total_documents, 1)))
 
 
-def route(query: str, *, root: Path | str = ROOT, host: str | None = None,
-          allowed_skill_ids: set[str] | None = None, limit: int = DEFAULT_LIMIT,
-          min_score: float = DEFAULT_MIN_SCORE) -> dict[str, Any]:
-    """Rank relevant canonical skills, abstaining on empty or weak matches."""
-    if not isinstance(query, str) or not query.strip():
-        raise RouterError("query must be a non-empty string")
-    if not 1 <= limit <= 20:
-        raise RouterError("limit must be between 1 and 20")
-    if not 0 <= min_score <= 1:
-        raise RouterError("min_score must be between 0 and 1")
-
-    query_terms = tokenize(query)
-    if not query_terms:
-        return {"query": query, "matches": [], "abstained": True,
-                "reason": "No searchable terms after normalization."}
-
-    documents, hosts = load_documents(root)
-    if host is not None and host not in hosts:
-        raise RouterError(f"Unknown host adapter: {host}")
-    if allowed_skill_ids is not None:
-        unknown = allowed_skill_ids - {document["id"] for document in documents}
-        if unknown:
-            raise RouterError(f"Unknown skill IDs in scope: {', '.join(sorted(unknown))}")
-        documents = [doc for doc in documents if doc["id"] in allowed_skill_ids]
-
-    if not documents:
-        return {"query": query, "matches": [], "abstained": True,
-                "reason": "No skills are available in the requested scope."}
-
+def rank_documents(query_terms: list[str], documents: list[dict[str, Any]]) -> list[tuple[float, dict[str, Any]]]:
+    """Return every positive-scoring document in deterministic BM25 order."""
+    if not query_terms or not documents:
+        return []
     document_frequency: Counter[str] = Counter()
     for document in documents:
         document_frequency.update(document["terms"].keys())
@@ -197,7 +172,52 @@ def route(query: str, *, root: Path | str = ROOT, host: str | None = None,
         matched = sorted(set(query_terms) & set(document["terms"]))
         ranked.append((score, {**document, "matched_terms": matched}))
     ranked.sort(key=lambda pair: (-pair[0], pair[1]["id"]))
+    return ranked
 
+
+def route(query: str, *, root: Path | str = ROOT, host: str | None = None,
+          allowed_skill_ids: set[str] | None = None, limit: int = DEFAULT_LIMIT,
+          min_score: float = DEFAULT_MIN_SCORE) -> dict[str, Any]:
+    """Rank relevant canonical skills, abstaining on empty or weak matches."""
+    if not isinstance(query, str) or not query.strip():
+        raise RouterError("query must be a non-empty string")
+    if not 1 <= limit <= 20:
+        raise RouterError("limit must be between 1 and 20")
+    if not 0 <= min_score <= 1:
+        raise RouterError("min_score must be between 0 and 1")
+
+    documents, hosts = load_documents(root)
+    catalog_skill_count = len(documents)
+    if host is not None and host not in hosts:
+        raise RouterError(f"Unknown host adapter: {host}")
+    if allowed_skill_ids is not None:
+        if not isinstance(allowed_skill_ids, set):
+            raise RouterError("allowed_skill_ids must be a set of canonical skill IDs")
+        unknown = allowed_skill_ids - {document["id"] for document in documents}
+        if unknown:
+            raise RouterError(f"Unknown skill IDs in scope: {', '.join(sorted(unknown))}")
+        documents = [doc for doc in documents if doc["id"] in allowed_skill_ids]
+
+    query_terms = tokenize(query)
+    if not query_terms:
+        return {
+            "query": query,
+            "matches": [],
+            "abstained": True,
+            "reason": "No searchable terms after normalization.",
+            "catalog_skill_count": catalog_skill_count,
+        }
+
+    if not documents:
+        return {
+            "query": query,
+            "matches": [],
+            "abstained": True,
+            "reason": "No skills are available in the requested scope.",
+            "catalog_skill_count": catalog_skill_count,
+        }
+
+    ranked = rank_documents(query_terms, documents)
     matches = []
     for score, document in ranked:
         if score < min_score or len(matches) >= limit:
@@ -224,9 +244,8 @@ def route(query: str, *, root: Path | str = ROOT, host: str | None = None,
         "matches": matches,
         "abstained": abstained,
         "reason": "No skill met the relevance threshold." if abstained else None,
-        "catalog_skill_count": len(load_documents(root)[0]),
+        "catalog_skill_count": catalog_skill_count,
     }
-
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
