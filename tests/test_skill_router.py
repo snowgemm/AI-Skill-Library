@@ -118,7 +118,16 @@ class SkillRouterTests(unittest.TestCase):
     def test_domain_does_not_duplicate_terms_already_in_id_and_description(self) -> None:
         documents, _ = skill_router.load_documents(self.root)
         android = next(item for item in documents if item["id"] == "android-compose")
-        self.assertEqual(android["terms"]["android"], 2)
+        self.assertAlmostEqual(android["terms"]["android"], 1.25)
+        self.assertAlmostEqual(android["terms"]["compose"], 2.5)
+
+    def test_specialist_identifier_terms_outweigh_broad_domain_terms(self) -> None:
+        documents, _ = skill_router.load_documents(self.root)
+        by_term = {}
+        for query in ("Android", "Compose"):
+            ranked = skill_router.rank_documents(skill_router.tokenize(query), documents)
+            by_term[query] = ranked[0][0]
+        self.assertGreater(by_term["Compose"], by_term["Android"])
 
     def test_negated_skill_concepts_are_downranked(self) -> None:
         documents = [
