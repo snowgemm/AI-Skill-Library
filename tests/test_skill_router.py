@@ -1,0 +1,96 @@
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import skill_router
+
+
+class SkillRouterTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.temp = tempfile.TemporaryDirectory()
+        self.root = Path(self.temp.name)
+        (self.root / "catalog").mkdir()
+        (self.root / "adapters").mkdir()
+        (self.root / "skills" / "android-compose").mkdir(parents=True)
+        (self.root / "skills" / "minecraft-bedrock").mkdir(parents=True)
+        (self.root / "skills" / "android-compose" / "SKILL.md").write_text(
+            "---\nname: android-compose\ndescription: Build Android apps with Kotlin and Jetpack Compose.\n---\n\nPrivate body is not needed.",
+            encoding="utf-8",
+        )
+        (self.root / "skills" / "minecraft-bedrock" / "SKILL.md").write_text(
+            "---\nname: minecraft-bedrock\ndescription: Create and debug Minecraft Bedrock add-ons and resource packs.\n---\n\nPrivate body is not needed.",
+            encoding="utf-8",
+        )
+        catalog = {
+            "skills": [
+                {"id": "android-compose", "domain": "Android", "path": "skills/android-compose/SKILL.md", "license": "MIT"},
+                {"id": "minecraft-bedrock", "domain": "Minecraft", "path": "skills/minecraft-bedrock/SKILL.md", "license": "UNLICENSED"},
+            ]
+        }
+        adapters = {"hosts": {"codex": {"directory": ".agents/skills", "runtime_tested": False}}}
+        (self.root / "catalog" / "portable-skills-phase-1.json").write_text(json.dumps(catalog), encoding="utf-8")
+        (self.root / "adapters" / "host-adapters.json").write_text(json.dumps(adapters), encoding="utf-8")
+
+    def tearDown(self) -> None:
+        self.temp.cleanup()
+
+    def test_relevant_skill_ranks_first(self) -> None:
+        result = skill_router.route("Build Android app using Kotlin Jetpack Compose", root=self.root)
+        self.assertEqual(result["matches"][0]["skill_id"], "android-compose")
+        self.assertGreater(result["matches"][0]["score"], 0)
+
+    def test_unrelated_query_abstains(self) -> None:
+        result = skill_router.route("Make sourdough bread", root=self.root)
+        self.assertTrue(result["abstained"])
+        self.assertEqual(result["matches"], [])
+
+    def test_host_warning_is_explicit(self) -> None:
+        result = skill_router.route("Android Compose", root=self.root, host="codex")
+        self.assertFalse(result["matches"][0]["host_runtime_tested"])
+        self.assertEqual(result["matches"][0]["support_level"], "discovery-not-runtime-tested")
+
+    def test_scope_limits_candidates(self) -> None:
+        result = skill_router.route("Minecraft Bedrock add-on", root=self.root,
+                                    allowed_skill_ids={"minecraft-bedrock"})
+        self.assertEqual([item["skill_id"] for item in result["matches"]], ["minecraft-bedrock"])
+
+    def test_unknown_scope_id_is_rejected(self) -> None:
+        with self.assertRaises(skill_router.RouterError):
+            skill_router.route("Android", root=self.root, allowed_skill_ids={"missing"})
+
+    def test_unknown_host_is_rejected(self) -> None:
+        with self.assertRaises(skill_router.RouterError):
+            skill_router.route("Android", root=self.root, host="unknown")
+
+    def test_empty_query_is_rejected(self) -> None:
+        with self.assertRaises(skill_router.RouterError):
+            skill_router.route("  ", root=self.root)
+
+    def test_invalid_limit_is_rejected(self) -> None:
+        with self.assertRaises(skill_router.RouterError):
+            skill_router.route("Android", root=self.root, limit=0)
+
+    def test_noncanonical_catalog_path_is_rejected(self) -> None:
+        catalog_path = self.root / "catalog" / "portable-skills-phase-1.json"
+        catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+        catalog["skills"][0]["path"] = "../outside/SKILL.md"
+        catalog_path.write_text(json.dumps(catalog), encoding="utf-8")
+        with self.assertRaises(skill_router.RouterError):
+            skill_router.route("Android", root=self.root)
+
+    def test_catalogue_skill_ids_are_unique(self) -> None:
+        catalog_path = self.root / "catalog" / "portable-skills-phase-1.json"
+        catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
+        catalog["skills"].append(dict(catalog["skills"][0]))
+        catalog_path.write_text(json.dumps(catalog), encoding="utf-8")
+        with self.assertRaises(skill_router.RouterError):
+            skill_router.route("Android", root=self.root)
+
+
+if __name__ == "__main__":
+    unittest.main()
