@@ -27,19 +27,59 @@ STOP_WORDS = {
 }
 DEFAULT_LIMIT = 5
 DEFAULT_MIN_SCORE = 0.12
+NEGATION_PENALTY = 0.10
+NEGATORS = {"without", "no", "not", "never", "avoid", "avoiding", "exclude", "excluding", "except", "khong", "không", "chua", "chưa"}
+NEGATION_BREAKERS = {"but", "instead", "rather", "however", "although"}
 
 
 class RouterError(ValueError):
     """Raised when the catalogue or routing request is invalid."""
 
 
+def _parse_query_tokens(text: str) -> tuple[list[str], set[str]]:
+    """Split positive terms from short, explicit negated phrases."""
+    normalized = text.casefold()
+    normalized = re.sub(r"\b(?:don|does|did|is|are|was|were)n['’]t\b", "not", normalized)
+
+    positive: list[str] = []
+    negated: set[str] = set()
+    # Punctuation and contrast clauses terminate the local negation window.
+    segments = re.split(r"[,.;!?]+|\b(?:but|instead|rather|however|although)\b", normalized)
+    for segment in segments:
+        words = TOKEN_RE.findall(segment)
+        index = 0
+        while index < len(words):
+            token = words[index]
+            if token in NEGATORS:
+                # "not only" is an idiom, not a negative instruction.
+                if token == "not" and index + 1 < len(words) and words[index + 1] == "only":
+                    index += 1
+                    continue
+                index += 1
+                consumed = 0
+                while index < len(words) and consumed < 4:
+                    following = words[index]
+                    if following in NEGATION_BREAKERS:
+                        break
+                    if len(following) > 1 and following not in STOP_WORDS:
+                        negated.add(following)
+                    index += 1
+                    consumed += 1
+                continue
+            if len(token) > 1 and token not in STOP_WORDS:
+                positive.append(token)
+            index += 1
+    return positive, negated
+
+
 def tokenize(text: str) -> list[str]:
-    """Return stable lowercase lexical tokens; retain Vietnamese Unicode letters."""
-    return [
-        token.casefold()
-        for token in TOKEN_RE.findall(text)
-        if len(token) > 1 and token.casefold() not in STOP_WORDS
-    ]
+    """Return positive lowercase lexical tokens; retain Vietnamese Unicode letters."""
+    return _parse_query_tokens(text)[0]
+
+
+def negated_tokens(text: str) -> set[str]:
+    """Return terms explicitly excluded by a nearby negative phrase."""
+    return _parse_query_tokens(text)[1]
 
 
 def _read_json(path: Path) -> dict[str, Any]:
@@ -150,8 +190,9 @@ def _bm25(query_terms: list[str], document: dict[str, Any], idf: dict[str, float
     return score / (score + math.sqrt(max(total_documents, 1)))
 
 
-def rank_documents(query_terms: list[str], documents: list[dict[str, Any]]) -> list[tuple[float, dict[str, Any]]]:
-    """Return every positive-scoring document in deterministic BM25 order."""
+def rank_documents(query_terms: list[str], documents: list[dict[str, Any]], *,
+                   negated_terms: set[str] | None = None) -> list[tuple[float, dict[str, Any]]]:
+    """Return BM25-ranked documents with a penalty for explicitly negated concepts."""
     if not query_terms or not documents:
         return []
     document_frequency: Counter[str] = Counter()
@@ -169,6 +210,8 @@ def rank_documents(query_terms: list[str], documents: list[dict[str, Any]]) -> l
         score = _bm25(query_terms, document, idf, average_length, count)
         if score <= 0:
             continue
+        if negated_terms and (negated_terms & set(document["terms"])):
+            score *= NEGATION_PENALTY
         matched = sorted(set(query_terms) & set(document["terms"]))
         ranked.append((score, {**document, "matched_terms": matched}))
     ranked.sort(key=lambda pair: (-pair[0], pair[1]["id"]))
@@ -198,7 +241,7 @@ def route(query: str, *, root: Path | str = ROOT, host: str | None = None,
             raise RouterError(f"Unknown skill IDs in scope: {', '.join(sorted(unknown))}")
         documents = [doc for doc in documents if doc["id"] in allowed_skill_ids]
 
-    query_terms = tokenize(query)
+    query_terms, blocked_terms = _parse_query_tokens(query)
     if not query_terms:
         return {
             "query": query,
@@ -217,7 +260,7 @@ def route(query: str, *, root: Path | str = ROOT, host: str | None = None,
             "catalog_skill_count": catalog_skill_count,
         }
 
-    ranked = rank_documents(query_terms, documents)
+    ranked = rank_documents(query_terms, documents, negated_terms=blocked_terms)
     matches = []
     for score, document in ranked:
         if score < min_score or len(matches) >= limit:
