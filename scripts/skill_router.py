@@ -171,7 +171,7 @@ def load_documents(root: Path | str = ROOT) -> tuple[list[dict[str, Any]], dict[
             weighted_terms[term] += 1.0
         for term in id_terms:
             weighted_terms[term] += 0.25 if term in domain_terms else 1.5
-        for term in domain_terms:
+        for term in sorted(domain_terms):
             if term not in weighted_terms:
                 weighted_terms[term] = 0.25
         documents.append({
