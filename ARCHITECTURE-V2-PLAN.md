@@ -105,3 +105,21 @@ A support label is always scoped to exact host/version and skill revision.
 ## Initial implementation boundary
 
 This plan is intentionally staged. The first code change should be a metadata-only deterministic router and its tests, not a mass rewrite of skills or a generated distribution bundle. A separate change should add `AGENTS.md` once the router schema and canonical metadata source are stable.
+
+
+## Implementation status — 2026-12-24
+
+### WP1 initial router slice
+
+Implemented on the audit branch:
+
+- `scripts/skill_router.py`: offline BM25 retrieval over canonical catalogue records and SKILL.md frontmatter descriptions.
+- `tests/test_skill_router.py`: ranking, abstention, host evidence, scope validation, invalid input, duplicate IDs, and canonical-path safety.
+- Router output explicitly labels adapters whose `runtime_tested` value is false as `discovery-not-runtime-tested`.
+- Routing does not load instruction bodies into the scoring index, access the network, execute scripts, or install files.
+
+This is an initial implementation, not a calibrated production router. The default relevance threshold is provisional; the existing 1,550 seed cases must be used for offline retrieval evaluation before treating ranking quality as established. Host runtime activation remains untested.
+
+### Validation finding and repair
+
+The first PR CI run passed all 72 unit tests, including the 10 new router tests, but the Agent Skills format validator found duplicate YAML metadata keys in the Android Compose and Minecraft Bedrock guides. The earlier and later upstream review SHAs were retained as separate metadata fields (`previously-reviewed-upstream-head` and `reviewed-upstream-head`) so the history is preserved while the frontmatter remains valid YAML. The full CI suite must pass again on the repaired head before this slice is considered complete.
