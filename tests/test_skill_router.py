@@ -105,6 +105,16 @@ class SkillRouterTests(unittest.TestCase):
         self.assertIn("render", skill_router.negated_tokens(query))
 
 
+    def test_positive_terms_are_not_penalized_when_repeated_in_negation(self) -> None:
+        query = "Review a change set for security without changing unrelated code."
+        self.assertIn("code", skill_router.tokenize(query))
+        self.assertNotIn("code", skill_router.negated_tokens(query))
+
+    def test_unrequested_negated_domain_stays_blocked(self) -> None:
+        query = "Configure generic MCP access without Render."
+        self.assertNotIn("render", skill_router.tokenize(query))
+        self.assertIn("render", skill_router.negated_tokens(query))
+
     def test_rather_than_negates_the_rejected_action(self) -> None:
         query = "Create a scheduled Render Cron Job rather than monitor it."
         self.assertNotIn("monitor", skill_router.tokenize(query))
