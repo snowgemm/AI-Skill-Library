@@ -69,6 +69,24 @@ class EvaluateSkillRouterTests(unittest.TestCase):
         self.assertEqual(report["corpus"]["positive_target_pairs"], 10)
         self.assertEqual(report["corpus"]["distinct_positive_prompts"], 2)
 
+    def test_positive_template_wrappers_are_removed_before_scoring(self) -> None:
+        prefixes = (
+            "A user has the following task: ",
+            "Please review and help complete this request: ",
+            "Investigate and resolve this problem: ",
+            "Plan a safe, repeatable implementation for this requirement: ",
+            "Prepare a verification checklist and evidence report for this capability: ",
+        )
+        for skill in self.data["skills"]:
+            base = skill["positive_cases"][0]["prompt"]
+            for index, case in enumerate(skill["positive_cases"]):
+                case["prompt"] = prefixes[index] + base
+
+        report = evaluate_skill_router.evaluate(self.data, self.documents, top_k=1)
+        self.assertEqual(report["corpus"]["distinct_positive_prompts"], 10)
+        self.assertEqual(report["corpus"]["distinct_positive_scoring_queries"], 2)
+        self.assertEqual(report["corpus"]["distinct_prompts_scored"], 2)
+
     def test_invalid_seed_corpus_is_rejected(self) -> None:
         self.data["skills"][0]["positive_cases"].pop()
         with self.assertRaises(evaluate_skill_router.EvaluationError):
