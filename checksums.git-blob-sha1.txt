@@ -4,8 +4,8 @@ e862fc4a60d44ded09ff65c17035327ded9980f6  .github/workflows/upstream-registry.ym
 4d3aa363cc3f8d9004aff200ddf3c6640854acc7  adapters/host-adapters.json
 52553daa3f98d03aa30b774a3d263069814bb5e9  adapters/HOST-COMPATIBILITY.md
 1c0d30e9a4769fe45412b043e029f1bb68389867  adapters/README.md
-551b2ca4ad1183aa865c3186eed20d3b4f3dda0c  AGENTS.md
-f928109a87671e17f0b01cd98cc41eef4fdee348  ARCHITECTURE-V2-PLAN.md
+81a61861dbdf086459f9df7ef9e4194ab514cee0  AGENTS.md
+c1555723a7c034848896680e200901f182562be4  ARCHITECTURE-V2-PLAN.md
 b33207b4572d516a0051654702024fab20022839  archive/legacy-biohub-esmfold2-SKILL.md
 e79eafedea0cf1450644a5803b7e33f7f3ae76e2  AUDIT-2026-12-24.md
 699950e847220a2968c6028f7b848b9ef8423810  catalog/chatgpt-installed-skills-125.csv
@@ -31,7 +31,7 @@ abf0390320aa14406af7a520b9b0739fdda9bf08  licenses/upstream/superpowers-LICENSE
 223f61565beef7da8a2720f205f6bda651b22c10  LICENSING.md
 d4fe1d80283769c81c5290f92bf78085813c73dc  MANIFEST.json
 76bfc252a8a3c046cf26d3a5a345d24be9357968  policies/IMPORT-SECURITY.md
-afad9cce657ce2d823be604e851dd357cd67ba11  README.md
+ea9cd3c1ed8ce9d8e33017d33c6bd8d0ea9edad1  README.md
 f62ce0c56db2b5d134cff98f7fb1625023cd2874  requirements-dev.txt
 d11958739fd81b067772386931d930f785d5bd49  router/schema.json
 fdb0a39984f4433e90b18bb1ae2a807e821d7ade  scripts/evaluate_skill_router.py
